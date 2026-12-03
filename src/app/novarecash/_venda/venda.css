@@ -400,3 +400,22 @@
     }
   }
 }
+
+/* ── A estreia do WhatsApp (03/12/2026): as mensagens chegam uma a uma ao rolar ── */
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .ncv-revela-pronto .ncv-zap-msg {
+      opacity: 0;
+    }
+    .ncv-revela-pronto .ncv-revelado .ncv-zap-msg {
+      animation: ncv-aparece 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+    }
+    .ncv-zap-pulso {
+      animation: ncv-zap-pulso 2s ease-out infinite;
+    }
+  }
+  @keyframes ncv-zap-pulso {
+    0%   { box-shadow: 0 0 0 0 hsl(145 63% 49% / 0.6); }
+    100% { box-shadow: 0 0 0 10px hsl(145 63% 49% / 0); }
+  }
+}

@@ -34,12 +34,15 @@ export function QuemEstaPorTras() {
       <div className="grid items-center gap-6 p-5 sm:grid-cols-[minmax(0,15rem)_1fr] sm:gap-10 sm:p-9">
         <figure className="rounded-[1.5rem] bg-noite-2 p-2.5 ring-1 ring-white/10">
           <div className="relative aspect-square overflow-hidden rounded-[1.1rem]">
+            {/* 03/12/2026: a foto da LP (à mesa, de blazer escuro), pedido do
+                Jefferson. ⚠️ Recortada de um print: trocar pelo arquivo
+                original (com o Isaque) quando chegar, mesmo nome. */}
             <Image
-              src="/marca/jefferson/emPe.webp"
+              src="/marca/jefferson/mesa-lp.webp"
               alt="Jefferson Freitas, fundador da Novare"
               fill
               sizes="(max-width: 640px) 90vw, 240px"
-              className="origin-[50%_20%] scale-[1.45] object-cover object-[50%_15%]"
+              className="object-cover object-[50%_20%]"
             />
           </div>
           <figcaption className="px-1 pb-2 pt-4">

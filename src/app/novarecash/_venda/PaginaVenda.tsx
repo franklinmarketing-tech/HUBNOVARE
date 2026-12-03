@@ -12,15 +12,12 @@ import {
   Check,
   ChevronDown,
   CreditCard,
-  Download,
   HandCoins,
   Headset,
   Landmark,
   LayoutGrid,
   MessageCircle,
-  Monitor,
   ShieldCheck,
-  Smartphone,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -64,6 +61,8 @@ import { Recursos } from "./Recursos";
 import { BarraFixaCelular } from "./BarraFixaCelular";
 import { TelasExemplo } from "./TelasExemplo";
 import { CartaFundador } from "./CartaFundador";
+import { EstreiaWhatsApp } from "./EstreiaWhatsApp";
+import { OndeFuncionaGarantia } from "./OndeFuncionaGarantia";
 import { AvisoSemAssinatura, ConferirFaseBlack, DireitaDoCabecalhoVenda } from "./SessaoVenda";
 import { Suspense } from "react";
 import "./venda.css";
@@ -137,6 +136,8 @@ import "./venda.css";
  */
 
 const PENDENTES = RECURSOS.filter((r) => !r.noAr);
+/** Os pendentes além do WhatsApp (que tem o palco próprio, `EstreiaWhatsApp`). */
+const OUTROS_PENDENTES = PENDENTES.filter((r) => r.chave !== "whatsapp");
 const recurso = (chave: Recurso["chave"]) => RECURSOS.find((r) => r.chave === chave);
 const BANCO = recurso("banco");
 const BANCO_NO_AR = Boolean(BANCO?.noAr);
@@ -541,8 +542,11 @@ export function PaginaVenda({ simular }: { simular?: string | null }) {
           </div>
         </section>
 
-        {/* 8 · Vem aí: o que tem data. Curiosidade honesta, nunca "incluso" (CDC). */}
-        {PENDENTES.length > 0 && (
+        {/* 8 · Vem aí: o que tem data. Curiosidade honesta, nunca "incluso" (CDC).
+            03/12/2026: a estreia do WhatsApp virou um palco próprio, em grande destaque
+            (pedido do Jefferson); os outros pendentes, se houver, seguem nos cartões. */}
+        <EstreiaWhatsApp extratoNoAr={EXTRATO_NO_AR} />
+        {OUTROS_PENDENTES.length > 0 && (
           <section data-revela className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
             <div className="mx-auto mb-10 max-w-2xl text-center">
               <p className="chapeu text-ouro-forte">Vem aí</p>
@@ -551,11 +555,11 @@ export function PaginaVenda({ simular }: { simular?: string | null }) {
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 {EXTRATO_NO_AR && "Até lá, você lança à mão, e o orçamento e a IA já trabalham com isso. "}
-                {PENDENTES.length > 1 ? "Quando ligarem, entram" : "Quando ligar, entra"} na mesma assinatura.
+                {OUTROS_PENDENTES.length > 1 ? "Quando ligarem, entram" : "Quando ligar, entra"} na mesma assinatura.
               </p>
             </div>
-            <ul className={`mx-auto grid max-w-3xl gap-4 ${PENDENTES.length > 1 ? "sm:grid-cols-2" : ""}`}>
-              {PENDENTES.map((r) => {
+            <ul className={`mx-auto grid max-w-3xl gap-4 ${OUTROS_PENDENTES.length > 1 ? "sm:grid-cols-2" : ""}`}>
+              {OUTROS_PENDENTES.map((r) => {
                 const Icone = ICONE_PENDENTE[r.chave] ?? CalendarClock;
                 return (
                   <li key={r.chave} className="cartao-cp flex flex-col p-6">
@@ -610,59 +614,9 @@ export function PaginaVenda({ simular }: { simular?: string | null }) {
           </section>
         )}
 
-        {/* 10 · Onde funciona (a objeção da compatibilidade). */}
-        <section data-revela className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
-          <div className="mx-auto mb-10 max-w-2xl text-center">
-            <p className="chapeu text-ouro-forte">Onde funciona</p>
-            <h2 className="titulo-cp mt-3 text-3xl sm:text-[2.4rem]">Uma conta, no celular e no computador</h2>
-          </div>
-          <ul className={`grid gap-4 sm:grid-cols-2 ${COMPARTILHADA_NO_AR ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-            {[
-              { Icone: Smartphone, titulo: "No celular", texto: "Feito primeiro para a tela pequena: lançar um gasto leva segundos." },
-              { Icone: Monitor, titulo: "No computador", texto: "A mesma conta, com espaço para ver o mês inteiro de uma vez." },
-              {
-                Icone: Download,
-                titulo: "Instala como app",
-                texto: "No navegador do celular, toque em \"Adicionar à tela inicial\". Abre como app, sem loja.",
-              },
-              ...(COMPARTILHADA_NO_AR
-                ? [
-                    {
-                      Icone: Users,
-                      titulo: "Para o casal ou a família",
-                      texto: "Quem divide as contas vê e lança no mesmo NovareCash, com uma assinatura só.",
-                    },
-                  ]
-                : []),
-            ].map(({ Icone, titulo, texto }) => (
-              <li key={titulo} className="rounded-3xl border border-border bg-card p-6 text-center">
-                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-ouro-tint text-ouro-forte">
-                  <Icone className="h-5 w-5" strokeWidth={1.75} />
-                </span>
-                <h3 className="mt-4 font-display text-lg font-semibold text-primary">{titulo}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{texto}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* 11 · A garantia (a objeção do risco). */}
-        <section data-revela className="px-4 pb-16 sm:px-6">
-          <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 rounded-[1.75rem] border-2 border-ouro/40 bg-ouro-tint/60 p-6 text-center sm:flex-row sm:p-8 sm:text-left">
-            <span className="flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-full bg-white text-ouro-forte shadow-[0_8px_30px_-10px_hsl(42_74%_45%/0.45)]">
-              <ShieldCheck className="h-7 w-7" />
-              <span className="mt-0.5 font-display text-lg font-bold leading-none">{GARANTIA_DIAS} dias</span>
-            </span>
-            <div>
-              <h2 className="font-display text-2xl font-semibold text-primary">Você tem {GARANTIA_DIAS} dias para decidir</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Assine e use à vontade. Não era para você? Peça o reembolso em até {GARANTIA_DIAS} dias
-                {peloWhatsApp ? " falando com a equipe no WhatsApp" : " pela Kiwify, onde a compra é feita"}, e o
-                valor volta inteiro. Sem precisar explicar o motivo.
-              </p>
-            </div>
-          </div>
-        </section>
+        {/* 10 + 11 · Onde funciona (compatibilidade) e a garantia (risco).
+            03/12/2026: repaginadas juntas (pedido do Jefferson) em `OndeFuncionaGarantia`. */}
+        <OndeFuncionaGarantia compartilhadaNoAr={COMPARTILHADA_NO_AR} garantiaDias={GARANTIA_DIAS} peloWhatsApp={peloWhatsApp} />
 
         {/* 12 · Perguntas frequentes. */}
         <section data-revela className="bg-gelo">
