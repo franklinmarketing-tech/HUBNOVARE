@@ -310,7 +310,7 @@ function VisaoGeral({
         </section>
       )}
 
-      <BarrasPorDia dados={vendasPorDia(dinheiroTodo.pagamentos, inicio, fim)} rotulo="vendas novas" />
+      <BarrasPorDia dados={vendasPorDia(dinheiroTodo.pagamentos, inicio, fim)} rotulo="cliente novo" />
 
       <section className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
         <div className="cartao-cp overflow-x-auto p-5">
@@ -461,8 +461,8 @@ function Uso({ raw, clientes, dias, agora }: { raw: PainelRaw; clientes: Cliente
       </section>
 
       <section className="grid gap-4 lg:grid-cols-2">
-        <BarrasPorDia dados={completarDias(raw.ia_dia, dias, agora)} rotulo="perguntas à IA" />
-        <BarrasPorDia dados={completarDias(raw.whatsapp_dia, dias, agora)} rotulo="mensagens no WhatsApp" />
+        <BarrasPorDia dados={completarDias(raw.ia_dia, dias, agora)} rotulo="uso da IA" />
+        <BarrasPorDia dados={completarDias(raw.whatsapp_dia, dias, agora)} rotulo="uso do WhatsApp" />
       </section>
 
       <section className="grid gap-4 lg:grid-cols-2">

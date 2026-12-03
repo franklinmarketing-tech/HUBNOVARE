@@ -24,6 +24,8 @@ import { CAMPO, Campo, Janela } from "../Janela";
  * da equipe aqui é conforto; quem barra de verdade é a função.
  */
 
+/** O campo do painel sem o `w-full`: filtro lado a lado, não empilhado. */
+const SELETOR = `${CAMPO.replace("w-full ", "")} w-auto`;
 const NOME_PLANO: Record<string, string> = { essencial: "Essencial", plus: "Plus", premium: "Premium" };
 const data = (iso: string | null | undefined) =>
   iso ? new Date(iso).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "—";
@@ -151,19 +153,19 @@ export function ListaClientes({ clientes, souAdmin }: { clientes: Cliente[]; sou
               aria-label="Buscar cliente"
             />
           </label>
-          <select value={plano} onChange={(e) => setPlano(e.target.value)} className={`${CAMPO} w-auto`} aria-label="Plano">
+          <select value={plano} onChange={(e) => setPlano(e.target.value)} className={SELETOR} aria-label="Plano">
             <option value="todos">Todos os planos</option>
             <option value="essencial">Essencial</option>
             <option value="plus">Plus</option>
             <option value="premium">Premium</option>
           </select>
-          <select value={prazo} onChange={(e) => setPrazo(e.target.value)} className={`${CAMPO} w-auto`} aria-label="Prazo">
+          <select value={prazo} onChange={(e) => setPrazo(e.target.value)} className={SELETOR} aria-label="Prazo">
             <option value="todos">Mensal e anual</option>
             <option value="mensal">Mensal</option>
             <option value="anual">Anual</option>
             <option value="cortesia">Cortesia</option>
           </select>
-          <select value={ordem} onChange={(e) => setOrdem(e.target.value as Ordem)} className={`${CAMPO} w-auto`} aria-label="Ordem">
+          <select value={ordem} onChange={(e) => setOrdem(e.target.value as Ordem)} className={SELETOR} aria-label="Ordem">
             <option value="recentes">Compra mais recente</option>
             {souAdmin && <option value="valor">Quem mais pagou</option>}
             <option value="acesso">Acesso mais recente</option>
