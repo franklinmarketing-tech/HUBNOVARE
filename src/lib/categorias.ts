@@ -167,6 +167,14 @@ const CONFIG: Record<
 
 };
 
+/** As páginas de mercado do módulo Investimentos (`/investimentos`). */
+const MERCADO = [
+  { slug: "mercado-acoes", nome: "Ações", chamada: "Ações da B3 por setor e ranking", href: "/investimentos/acoes" },
+  { slug: "mercado-fiis", nome: "Fundos Imobiliários", chamada: "Dividendos e segmentos dos FIIs", href: "/investimentos/fiis" },
+  { slug: "mercado-stocks", nome: "Stocks", chamada: "Ações da NASDAQ e NYSE, em dólar", href: "/investimentos/stocks" },
+  { slug: "mercado-renda-fixa", nome: "Renda Fixa", chamada: "Tesouro Direto e juros futuros", href: "/investimentos/renda-fixa" },
+].map((m) => ({ ...m, aberto: true, externo: false }));
+
 export function portais(role: Role): Portal[] {
   const visiveis = APPS.filter((a) => a.roles.includes(role));
 
@@ -225,7 +233,11 @@ export function portais(role: Role): Portal[] {
           : slugs;
         return fila.slice(0, 2);
       })(),
-      itens: daArea.map((a) => ({
+      itens: [
+        /* 05/12/2026 (pedido do Jefferson, menu do TradeMap): as páginas de
+           mercado entram NO TOPO do menu Investimentos, antes das calculadoras. */
+        ...(familia === "investimentos" ? MERCADO : []),
+        ...daArea.map((a) => ({
         slug: a.slug,
         nome: a.nome,
         chamada: a.chamada,
@@ -238,6 +250,7 @@ export function portais(role: Role): Portal[] {
            do Hub sem volta e sem rel=noopener. */
         externo: a.externo === true,
       })),
+      ],
     };
   }).filter((p) => p.total > 0);
 }

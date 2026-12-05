@@ -73,6 +73,11 @@ import { APPS, type Familia } from "@/lib/apps";
 
 const ICONES: Record<string, LucideIcon> = {
   // Conteúdo (menu do topo, 06/11/2026)
+  // Mercado (módulo Investimentos, 05/12/2026)
+  "mercado-acoes": TrendingUp,
+  "mercado-fiis": Building2,
+  "mercado-stocks": Activity,
+  "mercado-renda-fixa": Landmark,
   "novare-news": Newspaper,
   "novare-videos": PlayCircle,
   ebooks: BookOpen,

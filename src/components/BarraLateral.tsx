@@ -11,6 +11,7 @@ import {
   Newspaper,
   PlayCircle,
   Search,
+  TrendingUp,
   User,
   Wallet,
 } from "lucide-react";
@@ -36,6 +37,8 @@ const ITENS: Item[] = [
   // 06/11/2026 (pedido do dono): o NovareCash em DESTAQUE no Hub, logo depois do Início.
   { href: "/novarecash", rotulo: "NovareCash", curto: "Cash", icone: Wallet, destaque: true },
   { href: "/meu-dia", rotulo: "Meu dia", curto: "Meu dia", icone: LayoutDashboard },
+  // 05/12/2026 (pedido do Jefferson): o módulo Investimentos, no molde do TradeMap.
+  { href: "/investimentos", rotulo: "Investimentos", curto: "Invest.", icone: TrendingUp },
   { href: "/aplicativos", rotulo: "Aplicativos", curto: "Apps", icone: LayoutGrid },
   { href: "/novare-news", rotulo: "Novare News", curto: "News", icone: Newspaper },
   // 06/11/2026: os vídeos do canal do YouTube, lidos do feed (`/novare-videos`).

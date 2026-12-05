@@ -4,6 +4,7 @@ import { ARTIGOS, artigosDaTag, artigosDoAutor, tagsEmUso } from "@/lib/news";
 import { listaDeAutores } from "@/lib/autores";
 import { CONSULTORIAS } from "@/lib/consultoria";
 import { SITE_URL as SITE } from "@/lib/site";
+import { todosOsTickers } from "@/lib/investimentos";
 
 /**
  * Sitemap gerado do próprio catálogo: ferramenta nova entra sozinha.
@@ -19,6 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/novare-news",
     "/novare-videos",
     "/indicadores",
+    "/investimentos",
+    "/investimentos/acoes",
+    "/investimentos/fiis",
+    "/investimentos/stocks",
+    "/investimentos/renda-fixa",
     "/calendario-economico",
     /* ⚠️ `/finplan` SAIU DAQUI EM 18/10/2026, junto com o produto. Ela
        redireciona para o FINCASH, e rota que redireciona não pode ficar no
@@ -42,6 +48,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
     priority: rota === "" ? 1 : 0.8,
+  }));
+
+  /* Uma página por ativo do módulo Investimentos (05/12/2026). */
+  const ativos = todosOsTickers().map((t) => ({
+    url: `${SITE}/investimentos/ativo/${t}`,
+    lastModified: new Date(),
+    changeFrequency: "daily" as const,
+    priority: 0.6,
   }));
 
   // Cada artigo do Novare News: conteúdo é o que traz gente de busca.
@@ -96,5 +110,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Ferramenta com variação por query (financiamento) entra uma vez só.
   const unicas = new Map(ferramentas.map((f) => [f.url, f]));
-  return [...fixas, ...produtos, ...artigos, ...temas, ...autores, ...unicas.values()];
+  return [...fixas, ...produtos, ...artigos, ...ativos, ...temas, ...autores, ...unicas.values()];
 }
