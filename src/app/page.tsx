@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { DadosEstruturados } from "@/components/DadosEstruturados";
+import { jsonLdMarca } from "@/lib/dados-estruturados";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
@@ -65,6 +67,7 @@ export default function Home() {
     // Pontual, que o dono pediu como modelo. O creme deixava a home quente
     // demais ao lado das seções noite.
     <div className="aurora-clara flex min-h-dvh flex-col bg-background pb-14 md:pb-0">
+      <DadosEstruturados dados={jsonLdMarca()} />
       <RevelarAoRolar />
       <PaletaComandosSessao />
       <BarraLateral />

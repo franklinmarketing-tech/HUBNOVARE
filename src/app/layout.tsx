@@ -85,7 +85,7 @@ export const metadata: Metadata = {
   title: {
     // "Novare Workspace" é o nome do produto no briefing e no manifest —
     // o site inteiro fala uma marca só.
-    default: "Novare Workspace",
+    default: "Novare Workspace · Consultoria de Investimentos e Ferramentas Financeiras",
     template: "%s · Novare Workspace",
   },
   description:

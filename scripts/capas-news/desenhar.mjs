@@ -54,6 +54,24 @@ const CAPAS = {
   "relatorio-focus-o-que-o-mercado-espera": { chamada: "Selic 2027: 12,75%", titulo: "O que o mercado espera para os *juros*", x: 220, arquivo: "relatorio-focus-o-que-o-mercado-espera-2026-11-16" },
   "bolha-dos-mares-do-sul-o-erro-de-newton": { chamada: "Até Newton perdeu", titulo: "A bolha que enganou *um gênio*", x: 320 },
   "a-ia-vai-substituir-o-planejador-financeiro": { chamada: "IA x planejador", titulo: "A IA vai cuidar do *seu dinheiro*?", x: 160, baixo: true },
+  // A leva de 05/12/2026 (temas pedidos pelo Jefferson; texto próprio). Artes reaproveitadas.
+  "novo-ministro-da-fazenda-o-que-fazer-com-a-carteira": { chamada: "Troca na Fazenda", titulo: "O que fazer com *a carteira*", x: 120, arte: "voce-investe-ou-torce-politica-e-carteira" },
+  "quem-e-luiz-trabuco": { chamada: "Ministro em 2027", titulo: "Quem é *Luiz Trabuco*", x: 120, arte: "investir-pelo-btg-o-que-olhar-antes" },
+  "quanto-vale-um-nome-para-o-mercado": { chamada: "Expectativa vira preço", titulo: "Quanto vale *um nome*", x: 160, arte: "eleicao-e-bolsa-por-que-algumas-acoes-reagem-mais" },
+  "ajuste-fiscal-aprovado-resolve-a-divida-publica": { chamada: "LC 239/2026", titulo: "O ajuste resolve *a dívida*?", x: 160, arte: "divida-americana-por-que-os-juros-de-la-mexem-com-o-brasil" },
+  "pib-do-brasil-o-que-e-como-ler": { chamada: "Indicadores", titulo: "Como ler *o PIB*", x: 160, arte: "producao-industrial-o-que-as-fabricas-dizem-sobre-os-juros" },
+  "banco-central-o-que-e-funcoes": { chamada: "Selic, Pix e bancos", titulo: "O que faz *o Banco Central*", x: 160, arte: "copom-pode-parar-de-cortar-a-selic" },
+  "irrf-o-que-e-como-calcular": { chamada: "Retido na fonte", titulo: "IRRF: *como calcular*", x: 160, arte: "a-ia-vai-substituir-o-planejador-financeiro" },
+  "fmi-o-que-e-relacao-com-o-brasil": { chamada: "Fundo Monetário", titulo: "O FMI e *o Brasil*", x: 160, arte: "pib-dos-eua-por-que-a-maior-economia-mexe-com-o-seu-bolso" },
+  "caged-o-que-e-como-ler": { chamada: "Emprego formal", titulo: "Caged e *os juros*", x: 160, arte: "payroll-o-emprego-americano-e-o-seu-dinheiro" },
+  "como-investidores-de-alta-renda-pagam-menos-impostos": { chamada: "Dentro da lei", titulo: "Pagar *menos imposto*", x: 160, arte: "gestao-patrimonial-o-que-e-quem-precisa" },
+  "empresa-offshore-o-que-e-como-e-tributada": { chamada: "Lei 14.754", titulo: "Offshore: *como é tributada*", x: 160, arte: "depois-do-primeiro-turno-renda-fixa-dolar-e-bolsa-americana" },
+  "saida-fiscal-do-brasil-como-funciona": { chamada: "Morar fora", titulo: "Saída fiscal *do Brasil*", x: 160, arte: "bolha-dos-mares-do-sul-o-erro-de-newton" },
+  "sucessao-patrimonial-o-que-e": { chamada: "Herança planejada", titulo: "Sucessão *patrimonial*", x: 160, arte: "gestao-patrimonial-o-que-e-quem-precisa" },
+  "heranca-do-conjuge-e-o-novo-codigo-civil": { chamada: "Reforma do Código Civil", titulo: "A herança *do cônjuge*", x: 160, arte: "o-que-faz-um-consultor-de-investimentos-independente" },
+  "carteira-previdenciaria-como-montar": { chamada: "PGBL ou VGBL", titulo: "Previdência que *trabalha*", x: 160, arte: "prefixado-ou-ipca-em-ano-de-eleicao" },
+  "pce-eua-o-que-e-como-mexe-com-o-dolar": { chamada: "Inflação do Fed", titulo: "PCE e *o dólar*", x: 160, arte: "divida-americana-por-que-os-juros-de-la-mexem-com-o-brasil" },
+  "cdi-pode-perder-para-a-inflacao": { chamada: "Juro real", titulo: "O CDI pode *perder*?", x: 160, arte: "cdi-ganhou-de-tudo-desde-2021-e-agora" },
 };
 
 const W = 1600, H = 900;

@@ -149,3 +149,36 @@ export function jsonLdPerfil(autor: Autor, artigos: Artigo[]) {
     hasPart: artigos.map(postagem),
   };
 }
+
+/**
+ * A MARCA NA HOME (05/12/2026) — pedido do Jefferson: quem busca "Novare
+ * consultoria de investimentos" deve achar o Hub junto do site oficial.
+ * O `sameAs` amarra o Hub ao site e às redes; é assim que o Google entende
+ * que todos são a mesma empresa.
+ */
+export function jsonLdMarca() {
+  return [
+    {
+      "@context": CONTEXTO,
+      ...publicadoraNovare(),
+      alternateName: ["Novare Consultoria de Investimentos", "Novare Hub", "Novare Workspace"],
+      description:
+        "Consultoria independente de investimentos. Ferramentas financeiras gratuitas, Novare News e consultoria sob medida.",
+      sameAs: [
+        "https://www.novareapp.com.br",
+        "https://diagnostico.novareapp.com.br/gratuito",
+        "https://www.instagram.com/novare.invest/",
+        "https://www.youtube.com/@NovareConsultoriadeInvestiment",
+        "https://www.linkedin.com/in/novare-consultoria-de-investimentos-ab0808386/",
+      ],
+    },
+    {
+      "@context": CONTEXTO,
+      "@type": "WebSite",
+      name: "Novare Hub",
+      alternateName: "Novare Consultoria de Investimentos",
+      url: urlAbsoluta("/"),
+      inLanguage: "pt-BR",
+    },
+  ];
+}

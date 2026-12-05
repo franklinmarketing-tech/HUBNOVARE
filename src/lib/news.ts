@@ -13,6 +13,7 @@
 
 import type { Familia } from "@/lib/apps";
 import { AUTOR_PADRAO, autorPorChave, type Autor, type ChaveAutor } from "@/lib/autores";
+import { ARTIGOS_LEVA_1205 } from "@/lib/news-leva-1205";
 
 /**
  * OS TEMAS DO NEWS (05/11/2026): o que liga um artigo a outro além da área.
@@ -2433,6 +2434,7 @@ export const ARTIGOS: Artigo[] = [
       href: "/ferramentas/amortizacao",
     },
   },
+  ...ARTIGOS_LEVA_1205,
 ];
 
 export function artigoPorSlug(slug: string): Artigo | undefined {
