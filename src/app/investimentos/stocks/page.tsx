@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/investimentos/stocks" },
 };
 
-/* Sai pronta e é remontada no máximo a cada 30 min (o mesmo prazo do cache das cotações). */
-export const revalidate = 1800;
+/* Sai pronta e é remontada no máximo a cada 15 min (o prazo do cache da lista). */
+export const revalidate = 900;
 
 export default function Page() {
   return <PaginaClasse classe="stocks" />;

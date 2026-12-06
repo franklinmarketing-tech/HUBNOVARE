@@ -169,8 +169,11 @@ const CONFIG: Record<
 
 /** As páginas de mercado do módulo Investimentos (`/investimentos`). */
 const MERCADO = [
+  { slug: "mercado-hoje", nome: "Mercado hoje", chamada: "Painel: mapa de calor, rankings e sua lista", href: "/investimentos" },
   { slug: "mercado-acoes", nome: "Ações", chamada: "Ações da B3 por setor e ranking", href: "/investimentos/acoes" },
   { slug: "mercado-fiis", nome: "Fundos Imobiliários", chamada: "Dividendos e segmentos dos FIIs", href: "/investimentos/fiis" },
+  { slug: "mercado-etfs", nome: "ETFs", chamada: "Fundos de índice da B3", href: "/investimentos/etfs" },
+  { slug: "mercado-bdrs", nome: "BDRs", chamada: "Empresas de fora, em reais", href: "/investimentos/bdrs" },
   { slug: "mercado-stocks", nome: "Stocks", chamada: "Ações da NASDAQ e NYSE, em dólar", href: "/investimentos/stocks" },
   { slug: "mercado-renda-fixa", nome: "Renda Fixa", chamada: "Tesouro Direto e juros futuros", href: "/investimentos/renda-fixa" },
 ].map((m) => ({ ...m, aberto: true, externo: false }));

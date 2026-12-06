@@ -5,11 +5,14 @@ import { BarraInferior } from "@/components/BarraInferior";
 import { PaletaComandosSessao, TopoAppSessao } from "@/components/SessaoNoNavegador";
 import { Rodape } from "@/components/Rodape";
 import { FitaMercado } from "@/components/FitaMercado";
+import { BuscaAtivos } from "@/components/investimentos/Pecas";
 
 /** As abas do módulo, na ordem do menu do TradeMap que o Jefferson mandou. */
 export const ABAS_INVESTIMENTOS = [
   { href: "/investimentos/acoes", rotulo: "Ações", texto: "Ações da B3 por setor e ranking" },
   { href: "/investimentos/fiis", rotulo: "Fundos Imobiliários", texto: "Dividendos e segmentos dos FIIs" },
+  { href: "/investimentos/etfs", rotulo: "ETFs", texto: "Fundos de índice da B3: Brasil, exterior, renda fixa e cripto" },
+  { href: "/investimentos/bdrs", rotulo: "BDRs", texto: "Empresas de fora negociadas na B3, em reais" },
   { href: "/investimentos/stocks", rotulo: "Stocks", texto: "Ações da NASDAQ e NYSE, em dólar" },
   { href: "/investimentos/renda-fixa", rotulo: "Renda Fixa", texto: "Tesouro Direto e juros futuros" },
   { href: "/novarecash", rotulo: "Carteira", texto: "Seus investimentos em um só lugar" },
@@ -22,6 +25,7 @@ export function CascaInvestimentos({
   destaque,
   texto,
   atual,
+  acao,
   children,
 }: {
   chapeu: string;
@@ -29,6 +33,8 @@ export function CascaInvestimentos({
   destaque: string;
   texto: string;
   atual?: string;
+  /** Um botão no cabeçalho (ex.: "Adicionar à minha lista" na página do ativo). */
+  acao?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
@@ -46,6 +52,7 @@ export function CascaInvestimentos({
               {titulo} <span className="text-accent-claro">{destaque}</span>
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75">{texto}</p>
+            {acao && <div className="mt-5">{acao}</div>}
             <nav aria-label="Investimentos" className="mt-7 flex flex-wrap gap-2.5">
               {ABAS_INVESTIMENTOS.map((a) => (
                 <Link
@@ -59,9 +66,11 @@ export function CascaInvestimentos({
               ))}
             </nav>
           </header>
+          {/* A busca fica FORA do cabeçalho noite: lá dentro a lista de resultados era cortada. */}
+          <div className="relative z-30 mt-6"><BuscaAtivos /></div>
           {children}
           <p className="mt-12 text-2xs leading-relaxed text-muted-foreground">
-            Cotações com atraso, do último pregão. Fonte: Yahoo Finance, B3 e Tesouro Direto.
+            Cotações com atraso, atualizadas automaticamente. Fontes: brapi (lista e cotações da B3), Yahoo Finance (histórico e proventos), B3, Tesouro Direto e Banco Central.
             Dividendos somados pela data de pagamento informada pela fonte. Conteúdo
             educativo: os dados não são recomendação de compra ou venda de nenhum ativo.
           </p>

@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { PaginaClasse } from "@/components/investimentos/PaginaClasse";
 
 export const metadata: Metadata = {
-  title: "Ações da B3 hoje: cotação, dividendos e ranking",
-  description: "Cotação das principais ações da B3 por setor: variação do dia e de 12 meses, dividendos e mínima e máxima de 52 semanas.",
+  title: "Ações da B3 hoje: cotações, dividendos e ranking de todas as ações",
+  description: "Todas as ações da B3 por setor: cotação, variação do dia e de 12 meses, volume, valor de mercado e dividendos. Atualizado automaticamente.",
   alternates: { canonical: "/investimentos/acoes" },
 };
 
-/* Sai pronta e é remontada no máximo a cada 30 min (o mesmo prazo do cache das cotações). */
-export const revalidate = 1800;
+/* Sai pronta e é remontada no máximo a cada 15 min (o prazo do cache da lista). */
+export const revalidate = 900;
 
 export default function Page() {
   return <PaginaClasse classe="acoes" />;

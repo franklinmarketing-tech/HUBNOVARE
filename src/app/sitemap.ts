@@ -4,13 +4,16 @@ import { ARTIGOS, artigosDaTag, artigosDoAutor, tagsEmUso } from "@/lib/news";
 import { listaDeAutores } from "@/lib/autores";
 import { CONSULTORIAS } from "@/lib/consultoria";
 import { SITE_URL as SITE } from "@/lib/site";
-import { todosOsTickers } from "@/lib/investimentos";
+import { getAtivos } from "@/lib/investimentos";
 
 /**
  * Sitemap gerado do próprio catálogo: ferramenta nova entra sozinha.
  * Só rotas locais e públicas — links externos são do novareapp.
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+/* Remontado no máximo 1×/dia: a lista de ativos da B3 muda sozinha (06/12/2026). */
+export const revalidate = 86400;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fixas = [
     "",
     "/aplicativos",
@@ -24,6 +27,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/investimentos/acoes",
     "/investimentos/fiis",
     "/investimentos/stocks",
+    "/investimentos/etfs",
+    "/investimentos/bdrs",
     "/investimentos/renda-fixa",
     "/calendario-economico",
     /* ⚠️ `/finplan` SAIU DAQUI EM 18/10/2026, junto com o produto. Ela
@@ -51,7 +56,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   /* Uma página por ativo do módulo Investimentos (05/12/2026). */
-  const ativos = todosOsTickers().map((t) => ({
+  /* Todas as ações, FIIs e ETFs com negócio no dia (automático, 06/12/2026). */
+  const listas = await Promise.all([getAtivos("acoes"), getAtivos("fiis"), getAtivos("etfs")]);
+  const ativos = listas.flat().map((l) => l.ticker).map((t) => ({
     url: `${SITE}/investimentos/ativo/${t}`,
     lastModified: new Date(),
     changeFrequency: "daily" as const,
