@@ -7,12 +7,16 @@ import { CentralAjuda } from "@/components/CentralAjuda";
 import { FitaMercado } from "@/components/FitaMercado";
 import { PaletaComandosSessao, TopoAppSessao } from "@/components/SessaoNoNavegador";
 import { Rodape } from "@/components/Rodape";
+import { compartilhar } from "@/lib/compartilhar";
+
+const DESCRICAO =
+  "Vídeos curtos e manuais passo a passo de todas as ferramentas gratuitas da Novare e de cada tela do FINCASH. Busque pela sua dúvida.";
 
 export const metadata: Metadata = {
   title: "Central de ajuda",
-  description:
-    "Vídeos curtos e manuais passo a passo de todas as ferramentas gratuitas da Novare e de cada tela do FINCASH. Busque pela sua dúvida.",
+  description: DESCRICAO,
   alternates: { canonical: "/ajuda" },
+  ...compartilhar({ titulo: "Central de ajuda", descricao: DESCRICAO, rota: "/ajuda", chapeu: "Ajuda", sub: "Vídeos curtos e manuais de todas as ferramentas" }),
 };
 
 /**

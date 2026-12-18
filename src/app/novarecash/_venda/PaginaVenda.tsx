@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { urlCartao } from "@/lib/compartilhar";
 import { textoAgentes } from "@/lib/novarecash/agentes";
 import { Contador, RevelarAoRolar } from "./Movimento";
 import { VideoFundo } from "./VideoFundo";
@@ -177,7 +178,7 @@ export const metadataVenda: Metadata = {
     title: `${NOVARECASH_NOME}, da Novare`,
     description: `Seu dinheiro organizado por quem não vende nada: ${TOTAL_RECURSOS} recursos num app só e garantia de ${GARANTIA_DIAS} dias.`,
     url: "/novarecash",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Novare" }],
+    images: [{ url: urlCartao({ titulo: NOVARECASH_NOME, chapeu: "App da Novare", sub: "Seu dinheiro organizado por quem não vende nada" }), width: 1200, height: 630, alt: NOVARECASH_NOME }],
   },
 };
 

@@ -6,12 +6,16 @@ import { RodapeNovare } from "@/components/RodapeNovare";
 import { CalculadoraSaudeFinanceira } from "@/components/CalculadoraSaudeFinanceira";
 import { OQueSignifica } from "@/components/OQueSignifica";
 import { falarNoWhatsApp } from "@/lib/contato";
+import { compartilhar } from "@/lib/compartilhar";
+
+const DESCRICAO =
+  "Descubra em 1 minuto a nota da sua saúde financeira, de 0 a 100. Avaliamos sobra mensal, reserva, dívidas e investimentos — e você recebe o diagnóstico da Novare.";
 
 export const metadata: Metadata = {
   title: "Exame de Saúde Financeira — nota de 0 a 100",
-  description:
-    "Descubra em 1 minuto a nota da sua saúde financeira, de 0 a 100. Avaliamos sobra mensal, reserva, dívidas e investimentos — e você recebe o diagnóstico da Novare.",
+  description: DESCRICAO,
   alternates: { canonical: "/exame-saude-financeira" },
+  ...compartilhar({ titulo: "Exame de Saúde Financeira", descricao: DESCRICAO, rota: "/exame-saude-financeira", chapeu: "Teste grátis", sub: "Descubra em 1 minuto a sua nota de 0 a 100" }),
 };
 
 export default function ExameSaudePage() {

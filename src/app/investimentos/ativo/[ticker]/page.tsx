@@ -16,6 +16,7 @@ import {
   getReferencias,
   type Classe,
 } from "@/lib/investimentos";
+import { compartilhar } from "@/lib/compartilhar";
 
 type Props = { params: Promise<{ ticker: string }> };
 
@@ -58,10 +59,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // streaming com status 200; os metadados rodam antes, então o 404 chega de verdade.
   if (!l) notFound();
   const tipo = l.classe === "fiis" ? "dividendos e rendimentos" : "dividendos";
+  const descricao = `Cotação de ${l.ticker} (${l.nome}) atualizada: variação do dia e de 12 meses, comparação com ${l.classe === "stocks" ? "o S&P 500" : "Ibovespa e CDI"}, mínima e máxima de 52 semanas e ${tipo} pagos no último ano.`;
   return {
     title: `${l.ticker} hoje: cotação e ${tipo} (${l.nome})`,
-    description: `Cotação de ${l.ticker} (${l.nome}) atualizada: variação do dia e de 12 meses, comparação com ${l.classe === "stocks" ? "o S&P 500" : "Ibovespa e CDI"}, mínima e máxima de 52 semanas e ${tipo} pagos no último ano.`,
+    description: descricao,
     alternates: { canonical: `/investimentos/ativo/${l.ticker}` },
+    // A prévia no WhatsApp mostra logo, preço e o dia (`/api/og/ativo/[ticker]`).
+    ...compartilhar({
+      titulo: `${l.ticker} hoje: cotação e ${tipo}`,
+      descricao: `${l.nome}: preço, variação do dia e de 12 meses, comparação com ${l.classe === "stocks" ? "o S&P 500" : "Ibovespa e CDI"} e ${tipo}.`,
+      rota: `/investimentos/ativo/${l.ticker}`,
+      imagem: `/api/og/ativo/${l.ticker}`,
+    }),
   };
 }
 

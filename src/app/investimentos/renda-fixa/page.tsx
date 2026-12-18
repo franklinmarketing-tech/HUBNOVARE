@@ -3,12 +3,16 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CascaInvestimentos } from "@/components/investimentos/Casca";
 import { JurosTesouro } from "@/components/JurosTesouro";
+import { compartilhar } from "@/lib/compartilhar";
+
+const DESCRICAO =
+  "As taxas do Tesouro Direto (Selic, Prefixado, IPCA+) e a curva de juros futuros da B3, atualizadas — com simuladores gratuitos de CDB, LCI, LCA e Tesouro.";
 
 export const metadata: Metadata = {
   title: "Renda fixa hoje: taxas do Tesouro Direto e juros futuros",
-  description:
-    "As taxas do Tesouro Direto (Selic, Prefixado, IPCA+) e a curva de juros futuros da B3, atualizadas — com simuladores gratuitos de CDB, LCI, LCA e Tesouro.",
+  description: DESCRICAO,
   alternates: { canonical: "/investimentos/renda-fixa" },
+  ...compartilhar({ titulo: "Renda fixa hoje", descricao: DESCRICAO, rota: "/investimentos/renda-fixa", chapeu: "Investimentos", sub: "Taxas do Tesouro Direto e juros futuros" }),
 };
 
 export const revalidate = 1800;

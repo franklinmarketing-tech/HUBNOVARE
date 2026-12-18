@@ -11,12 +11,16 @@ import { Minigrafico } from "@/components/Minigrafico";
 import { formatarPontos, getIndicesBolsa, type IndiceBolsa } from "@/lib/indices-bolsa";
 import { FitaMercado } from "@/components/FitaMercado";
 import { JurosTesouro } from "@/components/JurosTesouro";
+import { compartilhar } from "@/lib/compartilhar";
+
+const DESCRICAO =
+  "Selic, CDI, IPCA, IGP-M, INCC, dólar, euro, IBC-Br e desemprego, com os dados oficiais do Banco Central — e o que cada um muda no seu bolso.";
 
 export const metadata: Metadata = {
   title: "Indicadores econômicos hoje",
-  description:
-    "Selic, CDI, IPCA, IGP-M, INCC, dólar, euro, IBC-Br e desemprego, com os dados oficiais do Banco Central — e o que cada um muda no seu bolso.",
+  description: DESCRICAO,
   alternates: { canonical: "/indicadores" },
+  ...compartilhar({ titulo: "Indicadores econômicos hoje", descricao: DESCRICAO, rota: "/indicadores", chapeu: "Mercado", sub: "Selic, CDI, IPCA, dólar e o que cada um muda no seu bolso" }),
 };
 
 /* A página sai PRONTA e é remontada no máximo uma vez por hora (as fontes já

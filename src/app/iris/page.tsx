@@ -19,15 +19,19 @@ import { brl } from "@/lib/calculos";
 import { OQueSignifica } from "@/components/OQueSignifica";
 import { RodapeNovare } from "@/components/RodapeNovare";
 import { LinkVoltarOuEntrar } from "@/components/SessaoNoNavegador";
+import { compartilhar } from "@/lib/compartilhar";
 
-export const metadata: Metadata = {
-  title: "Íris, sua IA financeira",
-  description:
-    /* ⚠️ DIZIA "Converse com a IA financeira" — e o chat saiu em
+const DESCRICAO =
+  "Cole o extrato do seu banco e a Íris mostra para onde vai o seu dinheiro: tarifa, juro e assinatura esquecida. De graça e sem cadastro.";
+
+/* ⚠️ DIZIA "Converse com a IA financeira" — e o chat saiu em
        18/10/2026. Era a promessa errada no lugar de maior alcance: é este
        texto que aparece no Google e na prévia do WhatsApp. */
-    "Cole o extrato do seu banco e a Íris mostra para onde vai o seu dinheiro: tarifa, juro e assinatura esquecida. De graça e sem cadastro.",
+export const metadata: Metadata = {
+  title: "Íris, sua IA financeira",
+  description: DESCRICAO,
   alternates: { canonical: "/iris" },
+  ...compartilhar({ titulo: "Íris, sua IA financeira", descricao: DESCRICAO, rota: "/iris", chapeu: "IA grátis", sub: "Cole o extrato e veja para onde vai o seu dinheiro" }),
 };
 
 const O_QUE_FAZ = [

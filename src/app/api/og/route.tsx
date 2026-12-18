@@ -11,7 +11,8 @@ import { ImageResponse } from "next/og";
  * a sua sem ninguém desenhar nada. Não custa imagem gerada nem arquivo em
  * disco: é HTML renderizado pelo runtime do Next e cacheado na borda.
  *
- * Uso: `/api/og?t=Salário Líquido&s=Quanto cai na conta`
+ * Uso: `/api/og?t=Salário Líquido&s=Quanto cai na conta&c=Ferramenta`
+ * (`c` = etiqueta opcional acima do título). Montado por `lib/compartilhar.ts`.
  */
 export const runtime = "edge";
 
@@ -25,6 +26,7 @@ export function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const titulo = (searchParams.get("t") ?? "Novare Workspace").slice(0, 80);
   const sub = (searchParams.get("s") ?? "Ferramenta gratuita, sem cadastro").slice(0, 120);
+  const chapeu = searchParams.get("c")?.slice(0, 40) ?? null;
 
   return new ImageResponse(
     (
@@ -78,6 +80,25 @@ export function GET(req: Request) {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
+          {chapeu && (
+            <div style={{ display: "flex", marginBottom: 22 }}>
+              <div
+                style={{
+                  display: "flex",
+                  padding: "8px 20px",
+                  borderRadius: 999,
+                  border: `2px solid ${LARANJA}`,
+                  color: LARANJA,
+                  fontSize: 24,
+                  fontWeight: 700,
+                  letterSpacing: 3,
+                  textTransform: "uppercase",
+                }}
+              >
+                {chapeu}
+              </div>
+            </div>
+          )}
           <div
             style={{
               fontSize: titulo.length > 34 ? 66 : 84,

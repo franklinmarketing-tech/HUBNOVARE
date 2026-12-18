@@ -15,12 +15,16 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { Cabecalho } from "@/components/Cabecalho";
+import { compartilhar } from "@/lib/compartilhar";
+
+const DESCRICAO =
+  "Como a Novare coleta, usa e protege os seus dados, e quem enxerga o que você lança no FINCASH. Em conformidade com a LGPD (Lei 13.709/2018).";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade",
-  description:
-    "Como a Novare coleta, usa e protege os seus dados, e quem enxerga o que você lança no FINCASH. Em conformidade com a LGPD (Lei 13.709/2018).",
+  description: DESCRICAO,
   alternates: { canonical: "/privacidade" },
+  ...compartilhar({ titulo: "Política de Privacidade", descricao: DESCRICAO, rota: "/privacidade", chapeu: "LGPD" }),
 };
 
 export default function PrivacidadePage() {

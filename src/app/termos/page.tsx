@@ -3,12 +3,16 @@ import type { Metadata } from "next";
 import { FileText, ShieldCheck } from "lucide-react";
 import { Cabecalho } from "@/components/Cabecalho";
 import { CONTATO } from "@/lib/contato";
+import { compartilhar } from "@/lib/compartilhar";
+
+const DESCRICAO =
+  "As regras de uso do Novare Workspace: o que as ferramentas fazem, o que elas não são, e as responsabilidades de cada lado.";
 
 export const metadata: Metadata = {
   title: "Termos de Uso",
-  description:
-    "As regras de uso do Novare Workspace: o que as ferramentas fazem, o que elas não são, e as responsabilidades de cada lado.",
+  description: DESCRICAO,
   alternates: { canonical: "/termos" },
+  ...compartilhar({ titulo: "Termos de Uso", descricao: DESCRICAO, rota: "/termos", chapeu: "Novare" }),
 };
 
 const ATUALIZADO = "novembro de 2026";

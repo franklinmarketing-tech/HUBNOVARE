@@ -13,12 +13,16 @@ import {
 } from "@/lib/consultoria";
 import { LinkVoltarOuEntrar } from "@/components/SessaoNoNavegador";
 import { AssinaturaJefferson } from "@/components/AssinaturaJefferson";
+import { compartilhar } from "@/lib/compartilhar";
+
+const DESCRICAO =
+  "A Carteira Pontual da Novare: uma análise do que você já tem, sem comissão e sem vender produto nenhum.";
 
 export const metadata: Metadata = {
   title: "Serviços da Novare",
-  description:
-    "A Carteira Pontual da Novare: uma análise do que você já tem, sem comissão e sem vender produto nenhum.",
+  description: DESCRICAO,
   alternates: { canonical: "/consultoria" },
+  ...compartilhar({ titulo: "Serviços da Novare", descricao: DESCRICAO, rota: "/consultoria", chapeu: "Consultoria", sub: "Uma análise do que você já tem, sem comissão" }),
 };
 
 /**

@@ -6,12 +6,16 @@ import { Cabecalho } from "@/components/Cabecalho";
 import { FormContato } from "@/components/FormContato";
 import { RodapeNovare } from "@/components/RodapeNovare";
 import { CONTATO, falarNoWhatsApp } from "@/lib/contato";
+import { compartilhar } from "@/lib/compartilhar";
+
+const DESCRICAO =
+  "Mande uma dúvida, sugestão ou problema numa ferramenta, ou peça para falar com um consultor da Novare. Uma pessoa lê e responde.";
 
 export const metadata: Metadata = {
   title: "Fale com a gente — Novare",
-  description:
-    "Mande uma dúvida, sugestão ou problema numa ferramenta, ou peça para falar com um consultor da Novare. Uma pessoa lê e responde.",
+  description: DESCRICAO,
   alternates: { canonical: "/fale-conosco" },
+  ...compartilhar({ titulo: "Fale com a gente", descricao: DESCRICAO, rota: "/fale-conosco", chapeu: "Contato", sub: "Uma pessoa lê e responde" }),
 };
 
 /**

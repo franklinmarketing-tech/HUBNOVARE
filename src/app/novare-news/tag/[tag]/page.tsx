@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { urlCartao } from "@/lib/compartilhar";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
@@ -55,7 +56,7 @@ export async function generateMetadata({
       url: urlAbsoluta(caminho),
       title: `${nome} · Novare News`,
       description: descricao,
-      images: [{ url: urlAbsoluta("/og.png"), width: 1200, height: 630, alt: `Novare News: ${nome}` }],
+      images: [{ url: urlAbsoluta(urlCartao({ titulo: nome, chapeu: "Novare News", sub: "Dinheiro explicado, sem letra miúda" })), width: 1200, height: 630, alt: `Novare News: ${nome}` }],
     },
   };
 }

@@ -8,12 +8,16 @@ import { filtrosDoTopo } from "@/lib/navegacao";
 import { CONTAGEM } from "@/lib/apps";
 import { FitaMercado } from "@/components/FitaMercado";
 import { QuizComeco } from "@/components/QuizComeco";
+import { compartilhar } from "@/lib/compartilhar";
+
+const DESCRICAO =
+  "Todas as ferramentas de dinheiro da Novare, de graça: salário, rescisão, financiamento, reserva, investimento e mais. Sem cadastro e sem pegar o seu cartão.";
 
 export const metadata: Metadata = {
   title: "Aplicativos",
-  description:
-    "Todas as ferramentas de dinheiro da Novare, de graça: salário, rescisão, financiamento, reserva, investimento e mais. Sem cadastro e sem pegar o seu cartão.",
+  description: DESCRICAO,
   alternates: { canonical: "/aplicativos" },
+  ...compartilhar({ titulo: "Aplicativos", descricao: DESCRICAO, rota: "/aplicativos", chapeu: "Ferramentas grátis", sub: "Salário, rescisão, financiamento, reserva e mais. Sem cadastro." }),
 };
 
 /** O catálogo completo. Os portais da home entram aqui já filtrados. */

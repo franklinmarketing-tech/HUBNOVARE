@@ -8,12 +8,16 @@ import { FitaMercado } from "@/components/FitaMercado";
 import { PaletaComandosSessao, TopoAppSessao } from "@/components/SessaoNoNavegador";
 import { Rodape } from "@/components/Rodape";
 import { getCalendarioEconomico } from "@/lib/calendario-economico";
+import { compartilhar } from "@/lib/compartilhar";
+
+const DESCRICAO =
+  "Copom, IPCA, PIB, Fed, inflação e emprego dos EUA: as datas que mexem com juros, inflação e bolsa, em português e direto das fontes oficiais, com a projeção do mercado.";
 
 export const metadata: Metadata = {
   title: "Calendário econômico",
-  description:
-    "Copom, IPCA, PIB, Fed, inflação e emprego dos EUA: as datas que mexem com juros, inflação e bolsa, em português e direto das fontes oficiais, com a projeção do mercado.",
+  description: DESCRICAO,
   alternates: { canonical: "/calendario-economico" },
+  ...compartilhar({ titulo: "Calendário econômico", descricao: DESCRICAO, rota: "/calendario-economico", chapeu: "Mercado", sub: "Copom, IPCA, PIB e Fed: as datas que mexem com o seu dinheiro" }),
 };
 
 /* A página sai PRONTA e é remontada no máximo a cada 10 min — o mesmo prazo do
