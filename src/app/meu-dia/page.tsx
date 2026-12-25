@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { capa, compartilhar } from "@/lib/compartilhar";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { BarraLateral } from "@/components/BarraLateral";
 import { BarraInferior } from "@/components/BarraInferior";
@@ -43,7 +42,11 @@ export const metadata: Metadata = {
  */
 export default async function MeuDiaPage() {
   const perfil = await getPerfil();
-  if (!perfil) redirect("/login?proximo=%2Fmeu-dia");
+  /* 25/12/2026: era `redirect("/login…")`. Enquanto existia o app/loading.tsx da raiz, a
+     resposta saía 200 (o redirecionamento ia por script) e o WhatsApp lia a prévia do
+     Meu dia. Sem ele, o redirect virou 307 de verdade, o WhatsApp seguia para o login e
+     perdia a capa. Agora quem não está logado fica AQUI, com o convite para entrar. */
+  if (!perfil) return <ConviteEntrar />;
 
   const notificacoes = await getNotificacoes();
   const apps = appsParaBusca(perfil.role, perfil.plano, true);
@@ -142,5 +145,29 @@ function ConvitePainel() {
         </Link>
       </div>
     </section>
+  );
+}
+
+/** Quem abre o link sem estar logado: o convite para entrar (status 200, com a prévia do Meu dia). */
+function ConviteEntrar() {
+  return (
+    <div className="aurora-clara flex min-h-dvh flex-col bg-background pb-14 md:pb-0">
+      <BarraLateral />
+      <BarraInferior />
+      <main className="flex flex-1 items-center justify-center px-5 py-16 md:pl-[72px]">
+        <section className="cartao-cp w-full max-w-md p-8 text-center">
+          <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-ciano-forte">Meu dia</p>
+          <h1 className="titulo-secao mt-2 text-2xl sm:text-3xl">O seu dia financeiro, num lugar só</h1>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Saúde financeira, reserva, plano de vida e as próximas ações. Entre com a sua conta para ver o seu
+            painel.
+          </p>
+          <Link href="/login?proximo=%2Fmeu-dia" className="btn-cp mt-6 inline-flex items-center gap-2">
+            Entrar e ver o meu dia
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </section>
+      </main>
+    </div>
   );
 }
