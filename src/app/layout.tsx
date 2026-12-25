@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { capa } from "@/lib/compartilhar";
 import { DM_Sans } from "next/font/google";
 import { LuzDoCursor } from "@/components/LuzDoCursor";
 import { InclinaAoCursor } from "@/components/InclinaAoCursor";
@@ -95,27 +96,28 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: siteUrl,
     siteName: "Novare Hub",
-    title: "Novare Workspace · Suas contas, com a conta certa",
+    // O texto embaixo da capa no WhatsApp conversa com a capa (25/12/2026).
+    title: "Novare · Seu dinheiro, num lugar só",
     description:
-      "Calculadoras financeiras gratuitas, sem cadastro, com as tabelas oficiais de 2026: salário líquido, rescisão, financiamento e mais.",
+      "IA que lê o seu extrato, controle de gastos grátis, o mercado ao vivo e calculadoras com as tabelas oficiais. Tudo grátis e sem cadastro.",
     // O preview que aparece ao colar o link no WhatsApp. Gerado por
-    // `node scripts/gerar-og.mjs` a partir da home de verdade — rodar de
-    // novo quando a home mudar de cara.
+    // `node scripts/gerar-capas.mjs home` (25/12/2026). Trocar o `?v=` ao
+    // gerar de novo: o WhatsApp guarda a imagem pelo endereço.
     images: [
       {
-        url: "/og.png",
+        url: capa("home"),
         width: 1200,
         height: 630,
-        alt: "Novare Workspace: as ferramentas financeiras da Novare",
+        alt: "Novare: seu dinheiro, num lugar só",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Novare Workspace · Suas contas, com a conta certa",
+    title: "Novare · Seu dinheiro, num lugar só",
     description:
-      "Calculadoras financeiras gratuitas, sem cadastro, com as tabelas oficiais de 2026.",
-    images: ["/og.png"],
+      "IA que lê o seu extrato, controle de gastos grátis, o mercado ao vivo e calculadoras. Grátis e sem cadastro.",
+    images: [capa("home")],
   },
   robots: { index: true, follow: true },
 };

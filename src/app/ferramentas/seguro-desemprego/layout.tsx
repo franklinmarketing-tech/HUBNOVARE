@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/seguro-desemprego",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Seguro-Desemprego&s=O%20seguro-desemprego%20n%C3%A3o%20paga%20o%20seu%20sal%C3%A1rio%3A%20paga%20uma%20parte%20dele%2C%20por%20faixas%2C%20e%20trava%20num%20teto"],
+    images: ["/api/og?t=Seguro-Desemprego&s=O%20seguro-desemprego%20n%C3%A3o%20paga%20o%20seu%20sal%C3%A1rio%3A%20paga%20uma%20parte%20dele%2C%20por%20faixas%2C%20e%20trava%20num%20teto&v=2512"],
   },
 };
 

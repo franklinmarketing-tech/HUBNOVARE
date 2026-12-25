@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/reserva",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Reserva%20de%20Emerg%C3%AAncia&s=Reserva%20de%20emerg%C3%AAncia%20n%C3%A3o%20%C3%A9%20investimento%2C%20%C3%A9%20seguro"],
+    images: ["/api/og?t=Reserva%20de%20Emerg%C3%AAncia&s=Reserva%20de%20emerg%C3%AAncia%20n%C3%A3o%20%C3%A9%20investimento%2C%20%C3%A9%20seguro&v=2512"],
   },
 };
 

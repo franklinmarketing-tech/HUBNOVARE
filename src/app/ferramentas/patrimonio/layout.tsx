@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/patrimonio",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Patrim%C3%B4nio%20L%C3%ADquido&s=Liste%20tudo%20o%20que%20voc%C3%AA%20possui%20e%20tudo%20o%20que%20deve"],
+    images: ["/api/og?t=Patrim%C3%B4nio%20L%C3%ADquido&s=Liste%20tudo%20o%20que%20voc%C3%AA%20possui%20e%20tudo%20o%20que%20deve&v=2512"],
   },
 };
 

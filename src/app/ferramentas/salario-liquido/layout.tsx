@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/salario-liquido",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Calculadora%20de%20Sal%C3%A1rio%20L%C3%ADquido&s=O%20valor%20da%20carteira%20n%C3%A3o%20%C3%A9%20o%20que%20cai%20no%20banco"],
+    images: ["/api/og?t=Calculadora%20de%20Sal%C3%A1rio%20L%C3%ADquido&s=O%20valor%20da%20carteira%20n%C3%A3o%20%C3%A9%20o%20que%20cai%20no%20banco&v=2512"],
   },
 };
 

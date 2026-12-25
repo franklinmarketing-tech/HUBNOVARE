@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/seguros",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Controle%20de%20Seguros&s=Cadastre%20cada%20ap%C3%B3lice%20que%20voc%C3%AA%20paga%2C%20veja%20quanta%20prote%C3%A7%C3%A3o%20j%C3%A1%20contratou%20e%20receba%20um%20alerta%20quando%20a%20renova%C3%A7%C3%A3%E2%80%A6"],
+    images: ["/api/og?t=Controle%20de%20Seguros&s=Cadastre%20cada%20ap%C3%B3lice%20que%20voc%C3%AA%20paga%2C%20veja%20quanta%20prote%C3%A7%C3%A3o%20j%C3%A1%20contratou%20e%20receba%20um%20alerta%20quando%20a%20renova%C3%A7%C3%A3%E2%80%A6&v=2512"],
   },
 };
 

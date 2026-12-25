@@ -18,6 +18,7 @@ export function compartilhar({
   chapeu,
   sub,
   imagem,
+  selo = true,
 }: {
   /** Título curto do cartão e da prévia (sem "· Novare"). */
   titulo: string;
@@ -28,10 +29,12 @@ export function compartilhar({
   chapeu?: string;
   /** A linha de apoio no cartão; sem ela, vai a 1ª frase da descrição. */
   sub?: string;
-  /** Imagem pronta (caminho ou URL); sem ela, o cartão é gerado. */
+  /** Imagem pronta (caminho ou URL, ex.: `capa("iris")`); sem ela, o cartão é gerado. */
   imagem?: string;
+  /** `false` tira o selo "Grátis · sem cadastro" do cartão (Privacidade, Termos...). */
+  selo?: boolean;
 }): Pick<Metadata, "openGraph" | "twitter"> {
-  const img = imagem ?? urlCartao({ titulo, sub: sub ?? primeiraFrase(descricao), chapeu });
+  const img = imagem ?? urlCartao({ titulo, sub: sub ?? primeiraFrase(descricao), chapeu, selo });
   const imagens = [{ url: img, width: 1200, height: 630, alt: titulo }];
   return {
     openGraph: {
@@ -52,10 +55,23 @@ export function compartilhar({
   };
 }
 
-export function urlCartao({ titulo, sub, chapeu }: { titulo: string; sub?: string; chapeu?: string }) {
+/**
+ * Versão das imagens de prévia. O WhatsApp guarda a imagem PELO ENDEREÇO: ao
+ * redesenhar capas ou cartões, suba este número e todo link passa a buscar a nova.
+ */
+export const VERSAO_PREVIA = "2512";
+
+/** A capa pronta de uma página, gerada por `scripts/gerar-capas.mjs` em `public/og/`. */
+export function capa(nome: string) {
+  return `/og/${nome}.jpg?v=${VERSAO_PREVIA}`;
+}
+
+export function urlCartao({ titulo, sub, chapeu, selo = true }: { titulo: string; sub?: string; chapeu?: string; selo?: boolean }) {
   const p = new URLSearchParams({ t: titulo });
   if (sub) p.set("s", sub);
   if (chapeu) p.set("c", chapeu);
+  if (!selo) p.set("g", "0");
+  p.set("v", VERSAO_PREVIA);
   return `/api/og?${p.toString()}`;
 }
 

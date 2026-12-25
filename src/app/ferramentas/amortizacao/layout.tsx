@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/amortizacao",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Simulador%20de%20Amortiza%C3%A7%C3%A3o&s=Chegou%20um%20dinheiro%20extra%3A%20reduzir%20o%20prazo%20ou%20reduzir%20a%20parcela%3F%20Veja%20as%20duas%20contas%20lado%20a%20lado%20e%20quanto%20ca%E2%80%A6"],
+    images: ["/api/og?t=Simulador%20de%20Amortiza%C3%A7%C3%A3o&s=Chegou%20um%20dinheiro%20extra%3A%20reduzir%20o%20prazo%20ou%20reduzir%20a%20parcela%3F%20Veja%20as%20duas%20contas%20lado%20a%20lado%20e%20quanto%20ca%E2%80%A6&v=2512"],
   },
 };
 

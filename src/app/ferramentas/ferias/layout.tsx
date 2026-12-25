@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/ferias",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Calculadora%20de%20F%C3%A9rias&s=F%C3%A9rias%20v%C3%AAm%20com%20um%20ter%C3%A7o%20a%20mais%20por%20lei"],
+    images: ["/api/og?t=Calculadora%20de%20F%C3%A9rias&s=F%C3%A9rias%20v%C3%AAm%20com%20um%20ter%C3%A7o%20a%20mais%20por%20lei&v=2512"],
   },
 };
 

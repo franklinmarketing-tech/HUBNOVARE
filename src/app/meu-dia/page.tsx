@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { capa, compartilhar } from "@/lib/compartilhar";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -20,6 +21,13 @@ export const metadata: Metadata = {
     "O painel da sua vida financeira: saúde, plano de vida, reserva e as próximas ações — tudo num lugar só.",
   // Painel privado: não faz sentido no índice do Google.
   robots: { index: false, follow: false },
+  // Fora do Google, mas o link vai para o WhatsApp: a prévia é a do painel, não a da home.
+  ...compartilhar({
+    titulo: "Meu dia",
+    descricao: "O painel da sua vida financeira: saúde, plano de vida, reserva e as próximas ações.",
+    rota: "/meu-dia",
+    imagem: capa("meu-dia"),
+  }),
 };
 
 /**

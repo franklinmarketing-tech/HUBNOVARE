@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { capa } from "@/lib/compartilhar";
 import { urlAbsoluta } from "@/lib/site";
-import { urlCartao } from "@/lib/compartilhar";
 import { DESCRICAO, PaginaNews } from "./PaginaNews";
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     description: DESCRICAO,
     images: [
       {
-        url: urlAbsoluta(urlCartao({ titulo: "Novare News", chapeu: "Notícias", sub: "Dinheiro explicado, sem letra miúda" })),
+        url: urlAbsoluta(capa("novare-news")),
         width: 1200,
         height: 630,
         alt: "Novare News: dinheiro explicado, sem letra miúda",

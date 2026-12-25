@@ -51,7 +51,8 @@ const CAPAS = {
   "voce-investe-ou-torce-politica-e-carteira": { chamada: "Política x carteira", titulo: "Você *investe* ou *torce*?", x: 200 },
   "copom-pode-parar-de-cortar-a-selic": { chamada: "IPCA 0,82% em setembro", titulo: "A Selic pode *parar de cair*", x: 260 },
   // Refeita com o Focus de 16/11 (era "Inflação 5,22%" / "...para *2026*"), por isso o `arquivo` novo.
-  "relatorio-focus-o-que-o-mercado-espera": { chamada: "Selic 2027: 12,75%", titulo: "O que o mercado espera para os *juros*", x: 220, arquivo: "relatorio-focus-o-que-o-mercado-espera-2026-11-16" },
+  // Refeita com o Focus de 21/12/2026 (antes: 16/11, "Selic 2027: 12,75%" / "...para os *juros*").
+  "relatorio-focus-o-que-o-mercado-espera": { chamada: "PIB 2027: 0,6%", titulo: "O que o mercado espera para *2027*", x: 220, arquivo: "relatorio-focus-o-que-o-mercado-espera-2026-12-21" },
   "bolha-dos-mares-do-sul-o-erro-de-newton": { chamada: "Até Newton perdeu", titulo: "A bolha que enganou *um gênio*", x: 320 },
   "a-ia-vai-substituir-o-planejador-financeiro": { chamada: "IA x planejador", titulo: "A IA vai cuidar do *seu dinheiro*?", x: 160, baixo: true },
   // A leva de 05/12/2026 (temas pedidos pelo Jefferson; texto próprio). Artes reaproveitadas.
@@ -71,6 +72,10 @@ const CAPAS = {
   "heranca-do-conjuge-e-o-novo-codigo-civil": { chamada: "Reforma do Código Civil", titulo: "A herança *do cônjuge*", x: 160, arte: "o-que-faz-um-consultor-de-investimentos-independente" },
   "carteira-previdenciaria-como-montar": { chamada: "PGBL ou VGBL", titulo: "Previdência que *trabalha*", x: 160, arte: "prefixado-ou-ipca-em-ano-de-eleicao" },
   "pce-eua-o-que-e-como-mexe-com-o-dolar": { chamada: "Inflação do Fed", titulo: "PCE e *o dólar*", x: 160, arte: "divida-americana-por-que-os-juros-de-la-mexem-com-o-brasil" },
+  // A leva de 25/12/2026 (temas do Jefferson; texto próprio). Artes reaproveitadas.
+  "fii-com-dividend-yield-alto-o-que-olhar-antes": { chamada: "DY de 14%?", titulo: "FII com dividendo alto: *o que olhar*", x: 240, arte: "consultoria-de-investimentos-em-sumare" },
+  "estagflacao-no-brasil-o-que-e": { chamada: "PIB fraco, preço alto", titulo: "Estagflação: *o que é*", x: 160, arte: "vendas-no-varejo-o-que-o-consumo-diz-sobre-os-juros" },
+  "erros-que-destroem-o-patrimonio": { chamada: "7 erros", titulo: "O que *destrói* o patrimônio", x: 320, arte: "bolha-dos-mares-do-sul-o-erro-de-newton" },
   "cdi-pode-perder-para-a-inflacao": { chamada: "Juro real", titulo: "O CDI pode *perder*?", x: 160, arte: "cdi-ganhou-de-tudo-desde-2021-e-agora" },
 };
 

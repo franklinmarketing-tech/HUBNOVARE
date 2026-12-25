@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   title: "Política de Privacidade",
   description: DESCRICAO,
   alternates: { canonical: "/privacidade" },
-  ...compartilhar({ titulo: "Política de Privacidade", descricao: DESCRICAO, rota: "/privacidade", chapeu: "LGPD" }),
+  ...compartilhar({ titulo: "Política de Privacidade", descricao: DESCRICAO, rota: "/privacidade", chapeu: "LGPD", selo: false }),
 };
 
 export default function PrivacidadePage() {

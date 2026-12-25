@@ -5,7 +5,7 @@ import { Cabecalho } from "@/components/Cabecalho";
 import { RodapeNovare } from "@/components/RodapeNovare";
 import { EBOOKS, GUIAS } from "@/lib/ebooks";
 import { PortaoGuia } from "@/components/PortaoGuia";
-import { compartilhar } from "@/lib/compartilhar";
+import { capa, compartilhar } from "@/lib/compartilhar";
 
 const DESCRICAO =
   "Guias práticos em PDF escritos pela Novare: reserva de emergência, controle de gastos, saúde financeira e previdência privada. Com as contas feitas.";
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: "Guias gratuitos — Novare",
   description: DESCRICAO,
   alternates: { canonical: "/ebooks" },
-  ...compartilhar({ titulo: "Guias gratuitos", descricao: DESCRICAO, rota: "/ebooks", chapeu: "eBooks", sub: "Guias práticos em PDF, com as contas feitas" }),
+  ...compartilhar({ titulo: "Guias gratuitos", descricao: DESCRICAO, rota: "/ebooks", chapeu: "eBooks", sub: "Guias práticos em PDF, com as contas feitas", imagem: capa("ebooks") }),
 };
 
 export default function EbooksPage() {

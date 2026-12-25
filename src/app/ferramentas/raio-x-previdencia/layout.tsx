@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/raio-x-previdencia",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Raio-X%20da%20Previd%C3%AAncia&s=Ningu%C3%A9m%20que%20ganha%20comiss%C3%A3o%20vai%20te%20mostrar%20esta%20conta%3A%20quanto%20as%20taxas%20do%20seu%20plano%20de%20previd%C3%AAncia%20custam%2C%20e%E2%80%A6"],
+    images: ["/api/og?t=Raio-X%20da%20Previd%C3%AAncia&s=Ningu%C3%A9m%20que%20ganha%20comiss%C3%A3o%20vai%20te%20mostrar%20esta%20conta%3A%20quanto%20as%20taxas%20do%20seu%20plano%20de%20previd%C3%AAncia%20custam%2C%20e%E2%80%A6&v=2512"],
   },
 };
 

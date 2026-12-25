@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/inventario",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Invent%C3%A1rio%20Digital&s=Bancos%2C%20corretoras%2C%20e-mails%2C%20assinaturas%20e%20redes%3A%20mapeie%20onde%20cada%20coisa%20est%C3%A1%20e%20o%20que%20a%20sua%20fam%C3%ADlia%20precisa%E2%80%A6"],
+    images: ["/api/og?t=Invent%C3%A1rio%20Digital&s=Bancos%2C%20corretoras%2C%20e-mails%2C%20assinaturas%20e%20redes%3A%20mapeie%20onde%20cada%20coisa%20est%C3%A1%20e%20o%20que%20a%20sua%20fam%C3%ADlia%20precisa%E2%80%A6&v=2512"],
   },
 };
 

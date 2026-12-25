@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/juros-compostos",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Calculadora%20de%20Juros%20Compostos&s=Juros%20compostos%20n%C3%A3o%20fazem%20m%C3%A1gica%2C%20fazem%20tempo"],
+    images: ["/api/og?t=Calculadora%20de%20Juros%20Compostos&s=Juros%20compostos%20n%C3%A3o%20fazem%20m%C3%A1gica%2C%20fazem%20tempo&v=2512"],
   },
 };
 

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/tesouro-direto",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Simulador%20do%20Tesouro%20Direto&s=Escolha%20o%20tipo%20de%20t%C3%ADtulo%2C%20ajuste%20a%20taxa%20e%20o%20prazo%2C%20e%20veja%20o%20resultado%20bruto%20e%20o%20l%C3%ADquido%2C%20j%C3%A1%20com%20a%20tabela%20re%E2%80%A6"],
+    images: ["/api/og?t=Simulador%20do%20Tesouro%20Direto&s=Escolha%20o%20tipo%20de%20t%C3%ADtulo%2C%20ajuste%20a%20taxa%20e%20o%20prazo%2C%20e%20veja%20o%20resultado%20bruto%20e%20o%20l%C3%ADquido%2C%20j%C3%A1%20com%20a%20tabela%20re%E2%80%A6&v=2512"],
   },
 };
 

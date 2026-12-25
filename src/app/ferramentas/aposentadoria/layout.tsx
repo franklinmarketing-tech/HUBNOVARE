@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/aposentadoria",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Calculadora%20de%20Aposentadoria&s=Quando%20voc%C3%AA%20vai%20poder%20viver%20de%20renda%3F"],
+    images: ["/api/og?t=Calculadora%20de%20Aposentadoria&s=Quando%20voc%C3%AA%20vai%20poder%20viver%20de%20renda%3F&v=2512"],
   },
 };
 

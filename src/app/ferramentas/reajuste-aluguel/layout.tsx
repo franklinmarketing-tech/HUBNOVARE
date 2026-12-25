@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/reajuste-aluguel",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Reajuste%20de%20Aluguel&s=Todo%20ano%20o%20contrato%20faz%20anivers%C3%A1rio%20e%20vem%20o%20reajuste"],
+    images: ["/api/og?t=Reajuste%20de%20Aluguel&s=Todo%20ano%20o%20contrato%20faz%20anivers%C3%A1rio%20e%20vem%20o%20reajuste&v=2512"],
   },
 };
 

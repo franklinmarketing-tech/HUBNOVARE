@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/rentabilidade-real",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Rentabilidade%20Real&s=O%20n%C3%BAmero%20do%20extrato%20%C3%A9%20bruto"],
+    images: ["/api/og?t=Rentabilidade%20Real&s=O%20n%C3%BAmero%20do%20extrato%20%C3%A9%20bruto&v=2512"],
   },
 };
 

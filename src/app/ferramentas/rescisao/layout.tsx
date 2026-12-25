@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/rescisao",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=C%C3%A1lculo%20de%20Rescis%C3%A3o&s=Demiss%C3%A3o%20vem%20com%20uma%20conta%20cheia%20de%20parcelas%2C%20e%20nem%20todas%20aparecem%20no%20papel%20da%20empresa"],
+    images: ["/api/og?t=C%C3%A1lculo%20de%20Rescis%C3%A3o&s=Demiss%C3%A3o%20vem%20com%20uma%20conta%20cheia%20de%20parcelas%2C%20e%20nem%20todas%20aparecem%20no%20papel%20da%20empresa&v=2512"],
   },
 };
 

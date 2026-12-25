@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/orcamento",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Or%C3%A7amento%20Mensal&s=Informe%20sua%20renda%2C%20distribua%20as%20categorias%20e%20veja%20na%20hora%20se%20o%20plano%20cabe%20no%20sal%C3%A1rio%2C%20comparado%20com%20a%20regra%E2%80%A6"],
+    images: ["/api/og?t=Or%C3%A7amento%20Mensal&s=Informe%20sua%20renda%2C%20distribua%20as%20categorias%20e%20veja%20na%20hora%20se%20o%20plano%20cabe%20no%20sal%C3%A1rio%2C%20comparado%20com%20a%20regra%E2%80%A6&v=2512"],
   },
 };
 

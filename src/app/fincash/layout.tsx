@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { capa } from "@/lib/compartilhar";
 import {
   ASSINATURA_GARANTIA_DIAS,
   ASSINATURA_PRECO_ANUAL_MENSAL_ROTULO,
@@ -66,7 +67,8 @@ const OG_SUB =
  * 57 kB, então a economia do WebP aqui não pagaria o risco de a prévia sair
  * em branco.
  */
-const OG_IMAGEM = "/fincash/og.jpg";
+// Capa nova (25/12/2026, pedido do Jefferson: "enfatizar o gratuito"). Ver scripts/gerar-capas.mjs.
+const OG_IMAGEM = capa("fincash");
 
 export const metadata: Metadata = {
   title: `${TITULO}: quanto ainda dá para gastar este mês`,
@@ -83,7 +85,7 @@ export const metadata: Metadata = {
         url: OG_IMAGEM,
         width: 1200,
         height: 630,
-        alt: "Painel do FINCASH fechando setembro com R$ 1.066 e 86% da renda já comprometida.",
+        alt: "FINCASH: controle financeiro 100% grátis",
       },
     ],
   },

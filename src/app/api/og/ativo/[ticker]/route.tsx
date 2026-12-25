@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { acharLinha, CLASSES, formatarPct, formatarPreco } from "@/lib/investimentos";
+import { fontesDoCartao } from "@/lib/og-fonte";
 
 /**
  * A prévia do link de UM ativo: logo, código, nome, preço e o dia.
@@ -26,20 +27,38 @@ async function logoComoDataUrl(url: string | null) {
     const tipo = r.headers.get("content-type") ?? "";
     if (!/image\/(png|jpe?g|svg\+xml)/.test(tipo)) return null;
     const b = Buffer.from(await r.arrayBuffer());
-    if (b.length > 300_000) return null;
+    if (b.length > 300_000) return null; // logo gigante deixaria o cartão lento
     return `data:${tipo.split(";")[0]};base64,${b.toString("base64")}`;
   } catch {
     return null;
   }
 }
 
-export async function GET(_req: Request, { params }: { params: Promise<{ ticker: string }> }) {
+export async function GET(req: Request, { params }: { params: Promise<{ ticker: string }> }) {
   const { ticker } = await params;
   const l = await acharLinha(ticker.replace(/\.png$/i, ""));
   if (!l) return new Response("não encontrado", { status: 404 });
 
   const c = CLASSES[l.classe];
-  const logo = await logoComoDataUrl(l.logo);
+  const [logo, marca] = await Promise.all([
+    logoComoDataUrl(l.logo),
+    logoComoDataUrl(`${new URL(req.url).origin}/marca/logo-novare-branca.png`),
+  ]);
+  // O gráfico de 12 meses (só para os mais negociados, que têm histórico).
+  const h = l.historico ?? [];
+  let linha: string | null = null;
+  if (h.length >= 5) {
+    const min = Math.min(...h), max = Math.max(...h), amp = max - min || 1;
+    linha = h.map((v, i) => `${i ? "L" : "M"}${((i / (h.length - 1)) * 380).toFixed(1)} ${(150 - ((v - min) / amp) * 140 - 5).toFixed(1)}`).join(" ");
+  }
+  const preco = formatarPreco(l.preco, c.moeda);
+  const dia = `${formatarPct(l.variacaoDiaPct)} hoje`;
+  const etiqueta = `${c.curto} · ${l.grupo}`.slice(0, 44);
+  const fontes = await fontesDoCartao(
+    `${l.ticker}${preco}${dia}NOVARE${l.ticker.slice(0, 2)}`,
+    `${l.nome}${etiqueta.toUpperCase()}12 meses: Dividendos 12m:0123456789+-,%·hub.novareapp.com.brúltimos 12 meses`,
+  );
+  const corLinha = (l.variacao12mPct ?? l.variacaoDiaPct) >= 0 ? ALTA : QUEDA;
   const sobe = l.variacaoDiaPct >= 0;
   const nome = l.nome.length > 42 ? `${l.nome.slice(0, 40).trimEnd()}…` : l.nome;
   const extras = [
@@ -58,7 +77,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ ticker:
           justifyContent: "space-between",
           background: `linear-gradient(140deg, ${NAVY} 0%, ${NAVY_FUNDO} 100%)`,
           padding: 72,
-          fontFamily: "sans-serif",
+          fontFamily: fontes.length ? "Jakarta" : "sans-serif",
+          fontWeight: 500,
           color: "#ffffff",
         }}
       >
@@ -75,10 +95,12 @@ export async function GET(_req: Request, { params }: { params: Promise<{ ticker:
         />
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div style={{ width: 14, height: 14, borderRadius: 999, background: LARANJA, display: "flex" }} />
+          {marca ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={marca} height={46} style={{ height: 46 }} alt="" />
+          ) : (
             <div style={{ fontSize: 26, fontWeight: 700, letterSpacing: 6, display: "flex" }}>NOVARE</div>
-          </div>
+          )}
           <div
             style={{
               display: "flex",
@@ -87,12 +109,12 @@ export async function GET(_req: Request, { params }: { params: Promise<{ ticker:
               border: `2px solid ${LARANJA}`,
               color: LARANJA,
               fontSize: 22,
-              fontWeight: 700,
+              fontWeight: 500,
               letterSpacing: 3,
               textTransform: "uppercase",
             }}
           >
-            {`${c.curto} · ${l.grupo}`.slice(0, 44)}
+            {etiqueta}
           </div>
         </div>
 
@@ -123,11 +145,20 @@ export async function GET(_req: Request, { params }: { params: Promise<{ ticker:
               <div style={{ marginTop: 12, fontSize: 34, color: "#ffffffb0", display: "flex" }}>{nome}</div>
             )}
           </div>
+          {linha && (
+            <div style={{ marginLeft: "auto", display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
+              <svg width="380" height="150" viewBox="0 0 380 150">
+                <path d={`${linha} L380 150 L0 150 Z`} fill={`${corLinha}22`} />
+                <path d={linha} fill="none" stroke={corLinha} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+              </svg>
+              <div style={{ marginTop: 6, fontSize: 20, color: "#ffffff80", display: "flex" }}>últimos 12 meses</div>
+            </div>
+          )}
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
-            <div style={{ fontSize: 72, fontWeight: 800, display: "flex" }}>{formatarPreco(l.preco, c.moeda)}</div>
+            <div style={{ fontSize: 72, fontWeight: 800, display: "flex" }}>{preco}</div>
             <div
               style={{
                 display: "flex",
@@ -139,7 +170,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ ticker:
                 fontWeight: 800,
               }}
             >
-              {`${formatarPct(l.variacaoDiaPct)} hoje`}
+              {dia}
             </div>
           </div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 26 }}>
@@ -157,6 +188,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ ticker:
     {
       width: 1200,
       height: 630,
+      fonts: fontes,
       // O padrão do ImageResponse é guardar por 1 ano; aqui o preço muda, então 15 min.
       headers: { "cache-control": "public, max-age=900, s-maxage=900, stale-while-revalidate=3600" },
     },

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/renda-fixa",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Simulador%20de%20Renda%20Fixa&s=Quanto%20rende%20no%20l%C3%ADquido%2C%20com%20e%20sem%20imposto"],
+    images: ["/api/og?t=Simulador%20de%20Renda%20Fixa&s=Quanto%20rende%20no%20l%C3%ADquido%2C%20com%20e%20sem%20imposto&v=2512"],
   },
 };
 

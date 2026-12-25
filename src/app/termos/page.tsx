@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "Termos de Uso",
   description: DESCRICAO,
   alternates: { canonical: "/termos" },
-  ...compartilhar({ titulo: "Termos de Uso", descricao: DESCRICAO, rota: "/termos", chapeu: "Novare" }),
+  ...compartilhar({ titulo: "Termos de Uso", descricao: DESCRICAO, rota: "/termos", chapeu: "Novare", selo: false }),
 };
 
 const ATUALIZADO = "novembro de 2026";

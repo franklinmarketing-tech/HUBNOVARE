@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/decimo-terceiro",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Calculadora%20de%2013%C2%BA%20Sal%C3%A1rio&s=O%2013%C2%BA%20chega%20em%20duas%20parcelas%20e%20a%20surpresa%20est%C3%A1%20na%20segunda"],
+    images: ["/api/og?t=Calculadora%20de%2013%C2%BA%20Sal%C3%A1rio&s=O%2013%C2%BA%20chega%20em%20duas%20parcelas%20e%20a%20surpresa%20est%C3%A1%20na%20segunda&v=2512"],
   },
 };
 

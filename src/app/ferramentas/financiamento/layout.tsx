@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/financiamento",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Simulador%20de%20Financiamento&s=O%20banco%20te%20mostra%20a%20parcela"],
+    images: ["/api/og?t=Simulador%20de%20Financiamento&s=O%20banco%20te%20mostra%20a%20parcela&v=2512"],
   },
 };
 

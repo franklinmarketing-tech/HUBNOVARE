@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "Fale com a gente — Novare",
   description: DESCRICAO,
   alternates: { canonical: "/fale-conosco" },
-  ...compartilhar({ titulo: "Fale com a gente", descricao: DESCRICAO, rota: "/fale-conosco", chapeu: "Contato", sub: "Uma pessoa lê e responde" }),
+  ...compartilhar({ titulo: "Fale com a gente", descricao: DESCRICAO, rota: "/fale-conosco", chapeu: "Contato", sub: "Uma pessoa lê e responde", selo: false }),
 };
 
 /**

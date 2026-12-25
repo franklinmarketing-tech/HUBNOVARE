@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/rebalanceador",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Rebalanceador%20de%20Carteira&s=Com%20o%20tempo%20o%20que%20sobe%20demais%20toma%20conta%20da%20carteira%20e%20o%20risco%20muda%20sem%20voc%C3%AA%20decidir"],
+    images: ["/api/og?t=Rebalanceador%20de%20Carteira&s=Com%20o%20tempo%20o%20que%20sobe%20demais%20toma%20conta%20da%20carteira%20e%20o%20risco%20muda%20sem%20voc%C3%AA%20decidir&v=2512"],
   },
 };
 

@@ -5,7 +5,7 @@ import { ABAS_INVESTIMENTOS, CascaInvestimentos } from "@/components/investiment
 import { LogoAtivo, MinhaLista } from "@/components/investimentos/Pecas";
 import { formatarPontos, getCotacoes, getIndicesBolsa } from "@/lib/indices-bolsa";
 import { formatarGrande, formatarPct, getAtivos, type Linha } from "@/lib/investimentos";
-import { compartilhar } from "@/lib/compartilhar";
+import { capa, compartilhar } from "@/lib/compartilhar";
 
 const DESCRICAO =
   "O painel do mercado da Novare, atualizado sozinho: índices, dólar, mapa de calor da B3, maiores altas e quedas, mais negociadas, FIIs que mais pagam e busca em todos os ativos. Grátis e sem cadastro.";
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: "Mercado hoje: ações, FIIs, ETFs, BDRs, stocks e renda fixa",
   description: DESCRICAO,
   alternates: { canonical: "/investimentos" },
-  ...compartilhar({ titulo: "Mercado hoje", descricao: DESCRICAO, rota: "/investimentos", chapeu: "Investimentos", sub: "Ações, FIIs, ETFs, BDRs e renda fixa, com mapa de calor e rankings" }),
+  ...compartilhar({ titulo: "Mercado hoje", descricao: DESCRICAO, rota: "/investimentos", chapeu: "Investimentos", sub: "Ações, FIIs, ETFs, BDRs e renda fixa, com mapa de calor e rankings", imagem: capa("investimentos") }),
 };
 
 export const revalidate = 900;

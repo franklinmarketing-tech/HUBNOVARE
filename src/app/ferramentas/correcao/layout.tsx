@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/correcao",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Corre%C3%A7%C3%A3o%20de%20Valores&s=Sal%C3%A1rio%20antigo%2C%20d%C3%ADvida%2C%20contrato%2C%20heran%C3%A7a%20ou%20pre%C3%A7o%20de%20im%C3%B3vel%3A%20veja%20quanto%20aquele%20valor%20vale%20hoje%20pelos%20%C3%ADndi%E2%80%A6"],
+    images: ["/api/og?t=Corre%C3%A7%C3%A3o%20de%20Valores&s=Sal%C3%A1rio%20antigo%2C%20d%C3%ADvida%2C%20contrato%2C%20heran%C3%A7a%20ou%20pre%C3%A7o%20de%20im%C3%B3vel%3A%20veja%20quanto%20aquele%20valor%20vale%20hoje%20pelos%20%C3%ADndi%E2%80%A6&v=2512"],
   },
 };
 

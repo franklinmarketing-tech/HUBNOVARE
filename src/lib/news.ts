@@ -14,6 +14,7 @@
 import type { Familia } from "@/lib/apps";
 import { AUTOR_PADRAO, autorPorChave, type Autor, type ChaveAutor } from "@/lib/autores";
 import { ARTIGOS_LEVA_1205 } from "@/lib/news-leva-1205";
+import { ARTIGOS_LEVA_2512 } from "@/lib/news-leva-2512";
 
 /**
  * OS TEMAS DO NEWS (05/11/2026): o que liga um artigo a outro além da área.
@@ -1369,35 +1370,38 @@ export const ARTIGOS: Artigo[] = [
     slug: "relatorio-focus-o-que-o-mercado-espera",
     titulo: "Relatório Focus: o que o mercado espera para a inflação, os juros e o PIB",
     resumo:
-      "Toda segunda-feira o Banco Central pergunta a bancos, corretoras e consultorias o que esperam para a economia. A resposta é o Focus — e ela mostra para onde o mercado acha que os juros vão.",
+      "Toda semana o Banco Central pergunta a bancos, corretoras e consultorias o que esperam para a economia. A resposta é o Focus — e o boletim mais recente mostra um 2027 de crescimento fraco e inflação acima da meta.",
     categoria: "investimentos",
     tags: ["indicadores", "selic-e-juros", "inflacao"],
     data: "2026-10-19",
-    /* 21/11/2026: números trocados pelo boletim de 16/11 — a Nord publica o
-       Focus novo no MESMO endereço, e a matéria mostrava a Selic de 2026
-       caindo a 13,25%, que o mercado já não espera. A capa ganhou nome novo
-       (`-2026-11-16`): o cache de imagens guarda 7 dias pelo nome. */
-    atualizado: "2026-11-21",
+    /* 21/11/2026: números trocados pelo boletim de 16/11.
+       25/12/2026: trocados pelo boletim de 21/12, tirados direto da API de
+       Expectativas do BC (medianas de 18/12, a base do boletim de segunda).
+       A Selic de 2026 saiu da tabela: o último Copom do ano já passou e a
+       taxa ficou em 13,75%. A capa ganhou nome novo (`-2026-12-21`): o cache
+       de imagens guarda 7 dias pelo nome. */
+    atualizado: "2026-12-25",
     tempoLeituraMin: 4,
-    capa: "/news/relatorio-focus-o-que-o-mercado-espera-2026-11-16.webp",
+    capa: "/news/relatorio-focus-o-que-o-mercado-espera-2026-12-21.webp",
     corpo: [
-      "O Focus é um boletim que o Banco Central divulga toda segunda-feira. Ele reúne as projeções de bancos, corretoras e consultorias para inflação, juros, crescimento e dólar. Não é previsão do governo — é a média do que o mercado espera.",
+      "O Focus é um boletim que o Banco Central divulga toda segunda-feira. Ele reúne as projeções de bancos, corretoras e consultorias para inflação, juros, crescimento e dólar. Não é previsão do governo — é a mediana do que o mercado espera.",
       "Ele serve como termômetro: quando as projeções mudam de uma semana para outra, mostram para que lado o mercado está ajustando as apostas.",
       { tipo: "titulo", texto: "O que veio no Focus mais recente" },
       {
         tipo: "tabela",
         cabecalho: ["", "2026", "2027", "2028"],
         linhas: [
-          ["Inflação (IPCA)", "5,11% (era 5,22%)", "5,00% (era 4,90%)", "4,00% (estável)"],
-          ["Selic no fim do ano", "13,75% (estável)", "12,75% (era 12,50%)", "11,00% (estável)"],
-          ["Crescimento (PIB)", "1,72% (era 1,75%)", "1,02% (era 1,15%)", "1,80% (estável)"],
+          ["Inflação (IPCA)", "5,20% (estável)", "5,38% (era 5,32%)", "4,07% (era 4,02%)"],
+          ["Selic no fim do ano", "13,75% (decidida)", "12,75% (era 13,00%)", "11,00% (estável)"],
+          ["Crescimento (PIB)", "1,69% (era 1,70%)", "0,60% (era 0,70%)", "1,60% (era 1,59%)"],
+          ["Dólar no fim do ano", "R$ 5,68 (era R$ 5,60)", "R$ 5,55 (era R$ 5,50)", "R$ 5,60 (estável)"],
         ],
-        legenda: "Boletim Focus de 16 de novembro de 2026, comparado com a semana anterior.",
+        legenda: "Boletim Focus de 21 de dezembro de 2026, comparado com o de 14 de dezembro. A Selic de 2026 é a taxa já definida pelo Copom.",
       },
-      "Lido em conjunto: o mercado espera que a Selic termine 2026 onde está, em 13,75% — ou seja, sem novos cortes neste ano, depois de o Copom ter interrompido a sequência de quedas em novembro. Para 2027, a aposta de juro subiu e a de crescimento caiu: a economia deve crescer só cerca de 1%.",
-      "Há um detalhe que pesa mais do que parece: a inflação esperada para 2028 e 2029 está parada em 4%, acima do centro da meta, de 3%. Quando a expectativa fica acima da meta por vários anos seguidos, os economistas dizem que ela está desancorada — e isso dificulta o trabalho do Banco Central de baixar os juros.",
+      "Lido em conjunto: o mercado espera que o Banco Central comece a cortar juros em 2027, mas devagar — a Selic terminaria o ano em 12,75%. Ao mesmo tempo, a aposta para o crescimento de 2027 caiu para 0,6%, e a inflação esperada subiu para perto de 5,4%. Economia mais fraca com preços ainda subindo é a combinação que faz o tema da estagflação voltar ao noticiário.",
+      "Há um detalhe que pesa mais do que parece: a inflação esperada para 2028 está acima de 4%, longe do centro da meta, de 3%. Quando a expectativa fica acima da meta por vários anos seguidos, os economistas dizem que ela está desancorada — e isso dificulta o trabalho do Banco Central de baixar os juros.",
       { tipo: "destaque", texto: "O Focus não diz o que vai acontecer. Diz o que o mercado acha que vai acontecer — e é com base nisso que os preços dos investimentos são formados hoje." },
-      "Por isso, quando a realidade sai diferente do Focus, os preços se mexem. Foi o que aconteceu entre outubro e novembro: com a inflação acima do esperado, a aposta de juros mais baixos perdeu força. No boletim de 19 de outubro, o mercado ainda esperava a Selic em 13,25% no fim de 2026 e em 12% no fim de 2027.",
+      "Por isso, quando a realidade sai diferente do Focus, os preços se mexem. Foi o que aconteceu ao longo de 2026: em outubro, o mercado ainda esperava a Selic em 13,25% no fim do ano e em 12% no fim de 2027; a inflação acima do esperado empurrou as duas apostas para cima.",
     ],
     ferramenta: {
       slug: "rentabilidade-real",
@@ -1405,10 +1409,10 @@ export const ARTIGOS: Artigo[] = [
       href: "/ferramentas/rentabilidade-real",
     },
     fonte: {
-      nome: "Nord Investimentos",
-      titulo: "Relatório Focus: mercado eleva projeção da Selic para 2027 e reduz inflação de 2026",
-      href: "https://www.nordinvestimentos.com.br/blog/relatorio-focus-projecoes-para-2026/",
-      data: "2026-11-16",
+      nome: "Banco Central do Brasil",
+      titulo: "Boletim Focus — Relatório de Mercado de 21/12/2026",
+      href: "https://www.bcb.gov.br/publicacoes/focus",
+      data: "2026-12-21",
     },
   },
   {
@@ -2435,6 +2439,7 @@ export const ARTIGOS: Artigo[] = [
     },
   },
   ...ARTIGOS_LEVA_1205,
+  ...ARTIGOS_LEVA_2512,
 ];
 
 export function artigoPorSlug(slug: string): Artigo | undefined {

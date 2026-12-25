@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/ferramentas/patrimonio-imobiliario",
     type: "website",
     locale: "pt_BR",
-    images: ["/api/og?t=Patrim%C3%B4nio%20Imobili%C3%A1rio&s=Quanto%20dos%20seus%20im%C3%B3veis%20%C3%A9%20seu%20e%20quanto%20ainda%20%C3%A9%20do%20banco%3F%20Veja%20a%20carteira%20inteira%20com%20valor%20de%20mercado%2C%20sald%E2%80%A6"],
+    images: ["/api/og?t=Patrim%C3%B4nio%20Imobili%C3%A1rio&s=Quanto%20dos%20seus%20im%C3%B3veis%20%C3%A9%20seu%20e%20quanto%20ainda%20%C3%A9%20do%20banco%3F%20Veja%20a%20carteira%20inteira%20com%20valor%20de%20mercado%2C%20sald%E2%80%A6&v=2512"],
   },
 };
 

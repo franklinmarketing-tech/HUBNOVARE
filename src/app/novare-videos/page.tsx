@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { capa } from "@/lib/compartilhar";
 import { portais } from "@/lib/categorias";
 import { ArrowUpRight } from "lucide-react";
 import { BarraLateral } from "@/components/BarraLateral";
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     url: urlAbsoluta("/novare-videos"),
     title: "Novare Vídeos · Dinheiro explicado em vídeo",
     description: DESCRICAO,
-    images: [{ url: urlAbsoluta("/og.png"), width: 1200, height: 630, alt: "Novare Vídeos" }],
+    images: [{ url: urlAbsoluta(capa("novare-videos")), width: 1200, height: 630, alt: "Novare Vídeos" }],
   },
 };
 
