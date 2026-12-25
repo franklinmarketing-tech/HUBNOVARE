@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import type { BlocoArtigo } from "@/lib/news";
 import { GRAFICOS } from "@/components/GraficosArtigo";
 import { PreviaYoutube } from "@/components/PreviaYoutube";
+import { FocusAoVivo } from "@/components/FocusAoVivo";
 
 /**
  * O CORPO DE UM ARTIGO DO NOVARE NEWS.
@@ -168,6 +169,14 @@ export function CorpoArtigo({ corpo }: { corpo: (string | BlocoArtigo)[] }) {
               >
                 {bloco.texto}
               </p>
+            );
+
+          case "focus":
+            /* O quadro do Focus ao vivo (25/12/2026). A API falhou? Some, sem buraco. */
+            return (
+              <div key={i} className="mt-9">
+                <FocusAoVivo titulo={false} />
+              </div>
             );
 
           case "grafico": {

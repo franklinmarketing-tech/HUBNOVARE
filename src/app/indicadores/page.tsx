@@ -11,6 +11,7 @@ import { Minigrafico } from "@/components/Minigrafico";
 import { formatarPontos, getIndicesBolsa, type IndiceBolsa } from "@/lib/indices-bolsa";
 import { FitaMercado } from "@/components/FitaMercado";
 import { JurosTesouro } from "@/components/JurosTesouro";
+import { FocusAoVivo } from "@/components/FocusAoVivo";
 import { compartilhar } from "@/lib/compartilhar";
 
 const DESCRICAO =
@@ -91,6 +92,23 @@ export default async function IndicadoresPage() {
 
           {/* Juros futuros (B3) e Tesouro IPCA+ (Tesouro Direto) — pedido do Jefferson, 26/10/2026. */}
           <JurosTesouro />
+
+          {/* O que o mercado espera, do Boletim Focus mais recente — sozinho, do BC (25/12/2026). */}
+          <section id="focus" aria-labelledby="focus-t" className="mt-12 scroll-mt-24">
+            <p className="chapeu chapeu-ciano">Expectativas</p>
+            <h2 id="focus-t" className="titulo-cp mt-2 text-2xl sm:text-[2rem]">O que o mercado espera (Focus)</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              Toda semana o Banco Central pergunta a bancos e consultorias o que esperam para a inflação, os juros, o
+              crescimento e o dólar.{" "}
+              <Link href="/novare-news/relatorio-focus-o-que-o-mercado-espera" className="font-semibold text-accent-strong">
+                Como ler o Focus
+              </Link>
+              .
+            </p>
+            <div className="mt-5">
+              <FocusAoVivo titulo={false} />
+            </div>
+          </section>
 
           {GRUPOS.map((g) => {
             const doGrupo = cartoes.filter((c) => c.grupo === g);

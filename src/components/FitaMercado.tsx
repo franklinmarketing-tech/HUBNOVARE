@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { getCartoesIndicadores } from "@/lib/indicadores";
 import { formatarPontos, getCotacoes, getIndicesBolsa } from "@/lib/indices-bolsa";
 import { getJurosFuturos, getTesouroIpca } from "@/lib/juros-tesouro";
+import { formatarFocus, getFocus, type ChaveFocus } from "@/lib/focus";
 
 /**
  * A FITA DO MERCADO no topo do Workspace (pedido do dono, 21/10/2026, no
@@ -34,7 +35,7 @@ export function FitaMercado() {
 }
 
 async function FitaMercadoConteudo() {
-  const [bcb, bolsas, cotacoes, di, td] = await Promise.all([getCartoesIndicadores(), getIndicesBolsa(), getCotacoes(), getJurosFuturos(), getTesouroIpca()]);
+  const [bcb, bolsas, cotacoes, di, td, focus] = await Promise.all([getCartoesIndicadores(), getIndicesBolsa(), getCotacoes(), getJurosFuturos(), getTesouroIpca(), getFocus()]);
 
   const doBcb = (chave: string, nome: string): Item | null => {
     const c = bcb.find((x) => x.chave === chave);
@@ -56,9 +57,20 @@ async function FitaMercadoConteudo() {
   const fmtTaxa = (v: number) => `${v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
   const di1 = di.contratos[0];
   const ipcaMais = td.titulos.find((t) => !t.jurosSemestrais) ?? td.titulos[0];
+  // O que o mercado espera para o ANO QUE VEM (Boletim Focus, sozinho do BC — 25/12/2026).
+  const doFocus = (chave: ChaveFocus): Item | null => {
+    if (!focus) return null;
+    const ano = focus.anos[1];
+    const v = focus.linhas.find((l) => l.chave === chave)?.valores[ano];
+    if (!v) return null;
+    const nome = `${chave === "ipca" ? "IPCA" : "Selic"} ${ano} (Focus)`;
+    return { chave: `focus-${chave}`, nome, valor: formatarFocus(chave, v.mediana) };
+  };
   const itens = [
     doBcb("ipca", "IPCA"),
     doBcb("selic", "Selic"),
+    doFocus("selic"),
+    doFocus("ipca"),
     doBcb("cdi", "CDI"),
     di1 ? { chave: "di", nome: `DI ${di1.rotulo}`, valor: fmtTaxa(di1.taxa) } : null,
     ipcaMais ? { chave: "ipca-mais", nome: `IPCA+ ${ipcaMais.ano}`, valor: `IPCA + ${fmtTaxa(ipcaMais.taxaReal)}` } : null,

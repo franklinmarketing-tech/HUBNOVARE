@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import { registrarUso } from "@/lib/uso";
 
 /**
@@ -13,7 +13,7 @@ import { registrarUso } from "@/lib/uso";
  * abriu → mexeu → baixou. Nada do que foi digitado sai daqui — só o slug.
  */
 export function MedirUsoFerramenta() {
-  const pathname = usePathname();
+  const pathname = useCaminhoAtual();
   const slug = pathname.split("/")[2] ?? "";
 
   useEffect(() => {

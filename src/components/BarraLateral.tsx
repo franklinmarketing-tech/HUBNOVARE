@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import {
   Home,
   LayoutDashboard,
@@ -48,7 +48,7 @@ const ITENS: Item[] = [
 ];
 
 export function BarraLateral() {
-  const pathname = usePathname();
+  const pathname = useCaminhoAtual();
 
   return (
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-[72px] flex-col items-center border-r border-slate-200 bg-white py-4 md:flex">

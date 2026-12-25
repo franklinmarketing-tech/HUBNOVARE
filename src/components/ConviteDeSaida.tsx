@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import { ArrowRight, Check, Sparkles, X } from "lucide-react";
 import {
 } from "@/lib/assinatura";
@@ -53,7 +53,7 @@ const ESPERA_MS = 12_000;
 const MUDO_EM = ["/assinar", "/login", "/hub", "/admin", "/perfil", "/finplan/app", "/ferramentas", "/fincash/app", "/novarecash"];
 
 export function ConviteDeSaida() {
-  const caminho = usePathname();
+  const caminho = useCaminhoAtual();
   const desativado = MUDO_EM.some(
     (rota) => caminho === rota || caminho.startsWith(`${rota}/`),
   );

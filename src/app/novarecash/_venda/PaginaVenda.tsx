@@ -143,6 +143,9 @@ const recurso = (chave: Recurso["chave"]) => RECURSOS.find((r) => r.chave === ch
 const BANCO = recurso("banco");
 const BANCO_NO_AR = Boolean(BANCO?.noAr);
 const WHATSAPP_NO_AR = Boolean(recurso("whatsapp")?.noAr);
+const TELEGRAM_NO_AR = Boolean(recurso("telegram")?.noAr);
+/** "pelo Telegram", "pelo WhatsApp", "pelo Telegram ou pelo WhatsApp" ou "" — só o que funciona hoje (25/12/2026). */
+const PELAS_MENSAGENS = juntar([TELEGRAM_NO_AR ? "pelo Telegram" : "", WHATSAPP_NO_AR ? "pelo WhatsApp" : ""].filter(Boolean)).replace(" e ", " ou ");
 const EXTRATO_NO_AR = Boolean(recurso("extrato")?.noAr);
 const CONSULTOR_NO_AR = Boolean(recurso("consultor")?.noAr);
 const COMPARTILHADA_NO_AR = Boolean(recurso("compartilhada")?.noAr);
@@ -368,7 +371,7 @@ export function PaginaVenda({ simular }: { simular?: string | null }) {
           chapeu={chapeuCampanha ?? "Novo app da Novare"}
           aviso={
             AVISO_PENDENTES
-              ? `${AVISO_PENDENTES} ${JA_FUNCIONA}${EXTRATO_NO_AR ? " Até lá, você lança à mão." : ""}`
+              ? `${AVISO_PENDENTES} ${JA_FUNCIONA}${EXTRATO_NO_AR ? (TELEGRAM_NO_AR ? " Até lá, você lança pelo Telegram ou à mão." : " Até lá, você lança à mão.") : ""}`
               : null
           }
           totalRecursos={TOTAL_RECURSOS}
@@ -635,9 +638,11 @@ export function PaginaVenda({ simular }: { simular?: string | null }) {
                 {
                   p: "Preciso começar do zero?",
                   r: BANCO_NO_AR
-                    ? "Não. Conecte o seu banco pelo Open Finance e o extrato já vem preenchido, com cada gasto na sua categoria. O que faltar, você manda pelo WhatsApp ou lança à mão."
+                    ? `Não. Conecte o seu banco pelo Open Finance e o extrato já vem preenchido, com cada gasto na sua categoria. O que faltar, você ${
+                        PELAS_MENSAGENS ? `manda ${PELAS_MENSAGENS} ou ` : ""
+                      }lança à mão.`
                     : `Não. Quando a conexão com o banco liberar (${BANCO?.liberaEm ?? "data a definir"}), você conecta e o extrato já vem preenchido, com cada gasto na sua categoria. Até lá, você lança à mão${
-                        WHATSAPP_NO_AR ? " ou pelo WhatsApp" : ""
+                        PELAS_MENSAGENS ? ` ou ${PELAS_MENSAGENS}` : ""
                       }, e o orçamento e a IA já trabalham com isso.`,
                 },
                 {
@@ -686,7 +691,7 @@ export function PaginaVenda({ simular }: { simular?: string | null }) {
                 {
                   p: "O que ainda não está funcionando?",
                   r: PENDENTES.length
-                    ? `Ainda não: ${PENDENTES.map((r) => `${NOME_CURTO[r.chave]} (libera em ${r.liberaEm ?? "data a definir"})`).join(" e ")}. O resto já funciona, e o status de cada recurso está em "O que vem dentro".`
+                    ? `Ainda não: ${PENDENTES.map((r) => `${NOME_CURTO[r.chave]} (${statusRecurso(r).rotulo.toLowerCase()})`).join(" e ")}. O resto já funciona, e o status de cada recurso está em "O que vem dentro".`
                     : "Tudo o que está nesta página já funciona.",
                 },
                 {

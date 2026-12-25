@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import { Search } from "lucide-react";
 import { PaletaComandos } from "@/components/PaletaComandos";
 import type { AppLeve } from "@/lib/navegacao";
@@ -21,7 +21,7 @@ const MAXIMO_RECENTES = 8;
 
 export function AssistenteFerramentas({ apps }: { apps: AppLeve[] }) {
   const atalho = useAtalhoPaleta();
-  const pathname = usePathname();
+  const pathname = useCaminhoAtual();
 
   useEffect(() => {
     // O href pode ter query (financiamento?tipo=casa): compara só o caminho.

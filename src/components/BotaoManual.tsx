@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import { BookOpen, Play, Route, X } from "lucide-react";
 import { MANUAIS, arquivoDoVideo } from "@/lib/manuais";
 import { registrarUso } from "@/lib/uso";
@@ -18,7 +18,7 @@ import { registrarUso } from "@/lib/uso";
  * `chave`: slug da ferramenta ou rota do FINCASH. Sem manual, não desenha nada.
  */
 export function BotaoManual({ modo }: { modo: "ferramenta" | "fincash" }) {
-  const rota = usePathname();
+  const rota = useCaminhoAtual();
   const chave = modo === "ferramenta" ? rota.split("/")[2] ?? "" : rota.replace(/\/$/, "");
   const manual = MANUAIS[chave];
   const [aberta, setAberta] = useState(false);

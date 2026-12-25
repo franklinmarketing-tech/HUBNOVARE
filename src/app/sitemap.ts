@@ -17,7 +17,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fixas = [
     "",
     "/aplicativos",
-    "/assinar",
     "/consultoria",
     "/iris",
     "/novare-news",

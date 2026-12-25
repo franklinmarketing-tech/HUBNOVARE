@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import { registrarUso } from "@/lib/uso";
 
 /**
@@ -57,7 +57,7 @@ function moduloDaRota(pathname: string): string | null {
 }
 
 export function RastroDeUso() {
-  const pathname = usePathname();
+  const pathname = useCaminhoAtual();
 
   useEffect(() => {
     const modulo = moduloDaRota(pathname);

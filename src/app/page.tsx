@@ -110,7 +110,7 @@ export default function Home() {
               noite com as ondas prateadas por trás (`.secao-noite`), título
               branco de peso médio e as três pílulas de vidro no pé — o mesmo
               desenho do topo de diagnostico.novareapp.com.br/carteira-pontual. */}
-          <section className="cine secao-noite rounded-[1.75rem] px-5 pb-5 pt-8 sm:px-9 sm:pb-7 sm:pt-12 lg:pb-6 lg:pt-8">
+          <section className="cine-topo secao-noite rounded-[1.75rem] px-5 pb-5 pt-8 sm:px-9 sm:pb-7 sm:pt-12 lg:pb-6 lg:pt-8">
           <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
             <div>
               <p className="chapeu chapeu-claro">Novare Workspace</p>

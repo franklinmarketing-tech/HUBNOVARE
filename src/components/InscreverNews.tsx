@@ -3,7 +3,7 @@
 import Image from "next/image";
 
 import { useState } from "react";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import { ArrowRight, Check, ShieldCheck, Sparkles } from "lucide-react";
 import { salvarLead } from "@/lib/leads";
 import { Logo } from "@/components/Logo";
@@ -115,7 +115,7 @@ export function InscreverNews({
   bloco?: string;
   className?: string;
 }) {
-  const pathname = usePathname();
+  const pathname = useCaminhoAtual();
   const [email, setEmail] = useState("");
   const [escolhidos, setEscolhidos] = useState<string[]>([]);
   const [enviado, setEnviado] = useState(false);

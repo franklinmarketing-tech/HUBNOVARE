@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import { ArrowRight, X } from "lucide-react";
 import { salvarLead } from "@/lib/leads";
 import { emailValidoNews, jaInscritoNaNews } from "@/lib/inscricao-news";
@@ -58,7 +58,7 @@ export function BarraInscricaoNews({
   /** O id do bloco que, ao entrar na tela, recolhe a barra. */
   fim?: string;
 }) {
-  const pathname = usePathname();
+  const pathname = useCaminhoAtual();
   const [elegivel, setElegivel] = useState(false);
   const [cookiesOk, setCookiesOk] = useState(false);
   const [naZona, setNaZona] = useState(false);

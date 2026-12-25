@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import { AlertCircle, Check, Download, Loader2, Lock, MessageCircle, PartyPopper, X } from "lucide-react";
 import { falarNoWhatsApp } from "@/lib/contato";
 import { salvarLead, type LeadTipo } from "@/lib/leads";
@@ -56,7 +56,7 @@ export function LiberarPdf({
   /** De onde NA PÁGINA veio o pedido do PDF (vai em `payload.bloco`). */
   bloco?: string;
 }) {
-  const rota = usePathname();
+  const rota = useCaminhoAtual();
   const [dados, setDados] = useState<DadosLead>({ nome: "", telefone: "", email: "" });
   const [liberado, setLiberado] = useState(false);
   const [enviando, setEnviando] = useState(false);

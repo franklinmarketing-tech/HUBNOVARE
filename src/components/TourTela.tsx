@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
 import { MANUAIS } from "@/lib/manuais";
 import { acharPassosDoTour, type Achado } from "@/lib/manuais/achar";
@@ -41,7 +41,7 @@ function blocoDo(el: HTMLElement, outros: HTMLElement[]) {
  * tem tour, sem escrever nada à parte. Só começa por clique (evento `novare:tour`) — nunca sozinho.
  */
 export function TourTela({ modo }: { modo: "ferramenta" | "fincash" }) {
-  const rota = usePathname();
+  const rota = useCaminhoAtual();
   const chave = chaveDa(rota, modo);
   const manual = MANUAIS[chave];
   const [passos, setPassos] = useState<Achado[] | null>(null);

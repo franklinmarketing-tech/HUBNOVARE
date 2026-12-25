@@ -273,13 +273,33 @@ const nextConfig: NextConfig = {
    * o cabeçalho não atrapalha nada ali.
    */
   async headers() {
-    if (process.env.VERCEL_ENV === "production") return [];
+    /*
+     * PROTEÇÕES DE TODA PÁGINA (25/12/2026). Nenhuma muda o visual:
+     * - frame-ancestors: o Hub só abre dentro de uma moldura (iframe) da
+     *   própria Novare. Impede que alguém o coloque dentro de um site falso
+     *   e faça a pessoa clicar achando que está aqui.
+     * - nosniff: o navegador não "adivinha" o tipo de um arquivo.
+     * - Referrer-Policy: o endereço completo (com o que vai depois do "?")
+     *   não vaza para os sites de fora que a página abre.
+     * - Permissions-Policy: câmera e microfone só para o próprio Hub (foto da
+     *   nota e áudio do NovareCash); localização, ninguém.
+     * O HSTS a Vercel já manda sozinha.
+     */
+    const protecoes = [
+      {
+        key: "Content-Security-Policy",
+        value:
+          "frame-ancestors 'self' https://novareapp.com.br https://*.novareapp.com.br https://novareinvestimentos.com https://*.novareinvestimentos.com",
+      },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=(), browsing-topics=()" },
+    ];
+    const producao = process.env.VERCEL_ENV === "production";
     return [
       {
         source: "/:caminho*",
-        headers: [
-          { key: "X-Robots-Tag", value: "noindex, nofollow" },
-        ],
+        headers: producao ? protecoes : [...protecoes, { key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];
   },

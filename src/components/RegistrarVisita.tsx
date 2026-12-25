@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import { useEffect, useRef } from "react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -33,7 +33,7 @@ import { createClient } from "@/lib/supabase/client";
  * estatística.
  */
 export function RegistrarVisita() {
-  const caminho = usePathname();
+  const caminho = useCaminhoAtual();
 
   /* Uma visita por caminho, por carregamento. Sem isto, o React em
      desenvolvimento monta o efeito duas vezes e todo número nasce dobrado. */

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { CHAVE_CONSENTIMENTO } from "@/lib/consentimento";
 
 /**
  * Banner de consentimento LGPD.
@@ -11,22 +12,24 @@ import { useEffect, useState } from "react";
  * aceite em localStorage (chave 'novare:consent') e o banner some — não volta
  * a aparecer depois de aceito.
  *
- * Só decide se aparece DEPOIS de montar no cliente (localStorage não existe no
- * servidor), evitando piscar ou divergência de hidratação.
+ * 25/12/2026: O BANNER JÁ VEM NO HTML. Antes ele só aparecia depois que o
+ * JavaScript carregava (~5 s num celular lento) e, sendo o maior texto da
+ * tela, virava o "maior conteúdo" que o Lighthouse/Google mede (LCP de 6 s).
+ * Agora ele sai pronto do servidor, e quem JÁ ACEITOU nunca o vê: o script
+ * `SCRIPT_CONSENTIU` (lib/consentimento.ts) roda no <head>, antes do primeiro desenho, e marca o
+ * <html> com `data-consentiu` — o CSS (`globals.css`) esconde o banner. Depois
+ * de montar, o componente confere de novo e sai do DOM.
  */
-const CHAVE_CONSENTIMENTO = "novare:consent";
 
 export function BannerConsentimento() {
-  const [visivel, setVisivel] = useState(false);
+  // Começa VISÍVEL (é o que o servidor desenha); quem já aceitou está escondido pelo CSS.
+  const [visivel, setVisivel] = useState(true);
 
   useEffect(() => {
     try {
-      if (!localStorage.getItem(CHAVE_CONSENTIMENTO)) {
-        setVisivel(true);
-      }
+      if (localStorage.getItem(CHAVE_CONSENTIMENTO)) setVisivel(false);
     } catch {
-      // localStorage indisponível (modo privado/bloqueado): mostra mesmo assim.
-      setVisivel(true);
+      // localStorage indisponível (modo privado/bloqueado): continua mostrando.
     }
   }, []);
 
@@ -56,7 +59,7 @@ export function BannerConsentimento() {
          sem isso as laterais e a margem TRANSPARENTES engoliam o clique em
          quem estivesse atrás (pego pelo testar-navegacao, 07/11/2026). Só o
          cartão recebe clique. */
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-50 print:hidden"
+      className="banner-consentimento pointer-events-none fixed inset-x-0 bottom-0 z-50 print:hidden"
     >
       <div className="pointer-events-auto mx-auto mb-3 w-[min(100%-1.5rem,42rem)]">
         <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card/95 p-4 text-foreground shadow-elevated backdrop-blur-md sm:flex-row sm:items-center sm:gap-4">

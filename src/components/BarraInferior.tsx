@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import {
   Home,
   LayoutDashboard,
@@ -41,7 +41,7 @@ const ITENS = [
 ];
 
 export function BarraInferior() {
-  const pathname = usePathname();
+  const pathname = useCaminhoAtual();
 
   return (
     <nav

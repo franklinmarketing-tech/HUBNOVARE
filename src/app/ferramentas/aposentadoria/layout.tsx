@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { DadosEstruturados } from "@/components/DadosEstruturados";
+import { jsonLdFerramenta } from "@/lib/dados-estruturados";
 
 /** Metadata desta ferramenta (a página é composta por um client component). */
 export const metadata: Metadata = {
@@ -16,6 +18,12 @@ export const metadata: Metadata = {
   },
 };
 
+/* O JSON-LD (ferramenta gratuita + trilha) sai do próprio `metadata` acima (25/12/2026). */
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <DadosEstruturados dados={jsonLdFerramenta(metadata)} />
+      {children}
+    </>
+  );
 }

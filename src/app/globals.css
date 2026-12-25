@@ -1248,8 +1248,48 @@
   to   { transform: scale(1.09) translate3d(-1.5%, -1%, 0); }
 }
 
+/* O TOPO DA HOME ENTRA SOZINHO, SÓ COM CSS (25/12/2026).
+   Era `.cine`: nascia invisível e desfocado e só aparecia depois que o
+   JavaScript carregava e o `RevelarAoRolar` marcava `.visivel`. No celular
+   isso era 4 s de tela vazia no lugar do maior bloco da página (o LCP do
+   Lighthouse). Agora a entrada começa no primeiro quadro, sem esperar
+   ninguém, e sem desfoque (o blur animado é o que mais pesa no celular).
+   As palavras do título continuam em cascata, pelo mesmo `--i`. */
+@keyframes cine-topo-entra {
+  from { opacity: 0; transform: translateY(16px) scale(0.99); }
+}
+@keyframes cine-topo-palavra {
+  from { opacity: 0; transform: translateY(0.35em); }
+}
+.cine-topo {
+  animation: cine-topo-entra 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.cine-topo .cine-palavra,
+[data-revelar="pronto"] .cine-topo .cine-palavra {
+  display: inline-block;
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition: none;
+  animation: cine-topo-palavra 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+/* No celular, as entradas ao rolar ficam sem desfoque: o `filter: blur`
+   animado em dezenas de blocos e palavras era a maior parte do tempo de
+   "estilo e layout" medido no Lighthouse. O movimento continua. */
+@media (max-width: 767px) {
+  [data-revelar="pronto"] .cine,
+  [data-revelar="pronto"] .cine-palavra {
+    filter: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cine-ken-burns { animation: none; }
+  .cine-topo,
+  .cine-topo .cine-palavra,
+  [data-revelar="pronto"] .cine-topo .cine-palavra { animation: none; }
   [data-revelar="pronto"] .cine,
   [data-revelar="pronto"] .cine-palavra {
     opacity: 1;
@@ -1740,4 +1780,23 @@ html:has(#ncash-casca.ncash-claro) {
 @keyframes nc-lamina {
   0%, 70% { left: -60%; }
   100%    { left: 130%; }
+}
+
+/* A barra que anda no alto enquanto a página nova chega (`BarraNavegando`,
+   25/12/2026). Um terço da largura, indo e voltando — sem brilho nem sombra. */
+@keyframes barra-navegando {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+.barra-navegando {
+  animation: barra-navegando 1.1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .barra-navegando { animation: none; width: 100%; opacity: 0.7; }
+}
+
+/* Quem já aceitou os cookies não vê o banner nem por um quadro: o script do
+   <head> marca o <html> antes do primeiro desenho (BannerConsentimento, 25/12/2026). */
+html[data-consentiu] .banner-consentimento {
+  display: none;
 }

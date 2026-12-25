@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import { Check, Loader2, MessageSquareText, Star } from "lucide-react";
 import { contatoParcial } from "@/components/CamposLead";
 import { LIMITE_COMENTARIO, ROTULO_NOTA } from "@/lib/feedback";
@@ -27,7 +27,7 @@ const chave = (rota: string) => `novare:avaliou:${rota}`;
  * avaliou vê o agradecimento, não o formulário outra vez.
  */
 export function AvaliarFerramenta() {
-  const rota = usePathname();
+  const rota = useCaminhoAtual();
   const idComentario = useId();
   const primeiraEstrela = useRef<HTMLButtonElement>(null);
   const [nota, setNota] = useState(0);

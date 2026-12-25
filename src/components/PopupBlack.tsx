@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import { ArrowRight, X } from "lucide-react";
 import {
   BLACK,
@@ -82,7 +82,7 @@ const MUDO_EM = [
 type Momento = { fase: FaseBlack; agora: number; simulada: string | null };
 
 export function PopupBlack() {
-  const caminho = usePathname() ?? "";
+  const caminho = useCaminhoAtual() ?? "";
   const mudo = MUDO_EM.some((r) => caminho === r || caminho.startsWith(`${r}/`));
   const [momento, setMomento] = useState<Momento | null>(null);
   const [aberto, setAberto] = useState(false);

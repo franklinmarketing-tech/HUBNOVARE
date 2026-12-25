@@ -1445,13 +1445,16 @@ A ordem é o método: quem registra antes de estruturar desiste no segundo mês.
 
               <div className="flex shrink-0 flex-col gap-2.5 sm:w-64">
                 <BotaoComecar variante="clara" />
-                <Link
-                  href="/assinar"
+                {/* Era /assinar, que redireciona para /fincash: o botão
+                    devolvia a pessoa ao topo da MESMA página (25/12/2026).
+                    Agora leva às "Quinze telas", que é o "tudo o que vem junto". */}
+                <a
+                  href="#telas"
                   className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
                 >
                   Ver tudo o que vem junto
                   <ArrowRight className="h-4 w-4" />
-                </Link>
+                </a>
                 <p className="text-center text-2xs text-white/70">
                   Não pedimos cartão.
                 </p>

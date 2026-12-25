@@ -223,6 +223,7 @@ export function seloCurto(r: Recurso): string | null {
 /** O nome curto de cada recurso, para frases que não cabem o título inteiro. */
 export const NOME_CURTO: Record<Recurso["chave"], string> = {
   ia: "IA",
+  telegram: "Telegram",
   whatsapp: "WhatsApp",
   banco: "conexão com o banco",
   extrato: "extrato com orçamento",

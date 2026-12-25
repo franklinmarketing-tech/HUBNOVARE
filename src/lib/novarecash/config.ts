@@ -273,7 +273,7 @@ export function economiaAnual(chave: ChavePlano, agora = new Date()): number {
 }
 
 export type Recurso = {
-  chave: "ia" | "whatsapp" | "banco" | "extrato" | "cartoes" | "contas" | "alertas" | "metas" | "compartilhada" | "consultor";
+  chave: "ia" | "telegram" | "whatsapp" | "banco" | "extrato" | "cartoes" | "contas" | "alertas" | "metas" | "compartilhada" | "consultor";
   titulo: string;
   texto: string;
   /** Funciona de verdade hoje? Se não, a venda diz "libera em `liberaEm`". */
@@ -293,7 +293,18 @@ export const RECURSOS: Recurso[] = [
     titulo: "Lançou no WhatsApp, está no app",
     texto: "Mande \"gastei 45 no mercado\", um áudio ou a foto da nota. O NovareCash entende e registra.",
     noAr: false, // ⚠️ liga quando as chaves da Meta estiverem na Vercel (ver docs/NOVARECASH-ATIVAR.md)
-    liberaEm: "dezembro de 2026",
+    // 25/12/2026: saiu o "dezembro de 2026" — sem chip e sem a Meta aprovada, a data
+    // virava promessa quebrada. Sem `liberaEm`, a página diz "Em preparação" (CDC).
+    // Ponha a data de volta só quando a Meta aprovar o número.
+  },
+  {
+    // NO AR DESDE 15/11/2026 (@NovareCashBot, `lib/fincash/telegram.ts`): o MESMO assistente
+    // do WhatsApp — texto, áudio, foto da nota, contas — e o lembrete das 8h. No Telegram o
+    // robô pode falar primeiro sem custo. A página de venda só passou a dizer isso em 25/12.
+    chave: "telegram",
+    titulo: "Lançou no Telegram, está no app",
+    texto: "Mande \"gastei 45 no mercado\", um áudio ou a foto da nota para o robô do NovareCash no Telegram. Ele entende, registra e ainda lembra das contas do dia.",
+    noAr: true,
   },
   {
     chave: "banco",

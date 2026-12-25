@@ -97,6 +97,13 @@ export type BlocoArtigo =
    * consegue refazer.
    */
   | { tipo: "grafico"; nome: string; legenda?: string }
+  /**
+   * O quadro do Boletim Focus mais recente, AO VIVO (25/12/2026): números do
+   * Banco Central renovados sozinhos (`components/FocusAoVivo.tsx`). Texto de
+   * análise ao redor deve citar a data do boletim que leu — o quadro muda, o
+   * texto não.
+   */
+  | { tipo: "focus" }
   /** Tabela simples. Rola na horizontal no celular em vez de encolher. */
   | {
       tipo: "tabela";
@@ -1387,19 +1394,12 @@ export const ARTIGOS: Artigo[] = [
       "O Focus é um boletim que o Banco Central divulga toda segunda-feira. Ele reúne as projeções de bancos, corretoras e consultorias para inflação, juros, crescimento e dólar. Não é previsão do governo — é a mediana do que o mercado espera.",
       "Ele serve como termômetro: quando as projeções mudam de uma semana para outra, mostram para que lado o mercado está ajustando as apostas.",
       { tipo: "titulo", texto: "O que veio no Focus mais recente" },
-      {
-        tipo: "tabela",
-        cabecalho: ["", "2026", "2027", "2028"],
-        linhas: [
-          ["Inflação (IPCA)", "5,20% (estável)", "5,38% (era 5,32%)", "4,07% (era 4,02%)"],
-          ["Selic no fim do ano", "13,75% (decidida)", "12,75% (era 13,00%)", "11,00% (estável)"],
-          ["Crescimento (PIB)", "1,69% (era 1,70%)", "0,60% (era 0,70%)", "1,60% (era 1,59%)"],
-          ["Dólar no fim do ano", "R$ 5,68 (era R$ 5,60)", "R$ 5,55 (era R$ 5,50)", "R$ 5,60 (estável)"],
-        ],
-        legenda: "Boletim Focus de 21 de dezembro de 2026, comparado com o de 14 de dezembro. A Selic de 2026 é a taxa já definida pelo Copom.",
-      },
-      "Lido em conjunto: o mercado espera que o Banco Central comece a cortar juros em 2027, mas devagar — a Selic terminaria o ano em 12,75%. Ao mesmo tempo, a aposta para o crescimento de 2027 caiu para 0,6%, e a inflação esperada subiu para perto de 5,4%. Economia mais fraca com preços ainda subindo é a combinação que faz o tema da estagflação voltar ao noticiário.",
-      "Há um detalhe que pesa mais do que parece: a inflação esperada para 2028 está acima de 4%, longe do centro da meta, de 3%. Quando a expectativa fica acima da meta por vários anos seguidos, os economistas dizem que ela está desancorada — e isso dificulta o trabalho do Banco Central de baixar os juros.",
+      /* 25/12/2026: a tabela escrita à mão virou o quadro AO VIVO, direto do BC.
+         A análise abaixo é a do boletim de 21/12 e diz isso no subtítulo. */
+      { tipo: "focus" },
+      { tipo: "titulo", texto: "A leitura do boletim de 21 de dezembro" },
+      "Lido em conjunto: no boletim de 21 de dezembro, o mercado esperava que o Banco Central começasse a cortar juros em 2027, mas devagar — a Selic terminaria o ano em 12,75%. Ao mesmo tempo, a aposta para o crescimento de 2027 caiu para 0,6%, e a inflação esperada subiu para perto de 5,4%. Economia mais fraca com preços ainda subindo é a combinação que faz o tema da estagflação voltar ao noticiário.",
+      "Há um detalhe que pesa mais do que parece: naquele boletim, a inflação esperada para 2028 estava acima de 4%, longe do centro da meta, de 3%. Quando a expectativa fica acima da meta por vários anos seguidos, os economistas dizem que ela está desancorada — e isso dificulta o trabalho do Banco Central de baixar os juros.",
       { tipo: "destaque", texto: "O Focus não diz o que vai acontecer. Diz o que o mercado acha que vai acontecer — e é com base nisso que os preços dos investimentos são formados hoje." },
       "Por isso, quando a realidade sai diferente do Focus, os preços se mexem. Foi o que aconteceu ao longo de 2026: em outubro, o mercado ainda esperava a Selic em 13,25% no fim do ano e em 12% no fim de 2027; a inflação acima do esperado empurrou as duas apostas para cima.",
     ],

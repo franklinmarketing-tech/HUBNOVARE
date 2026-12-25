@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import { CheckCircle2, Loader2, MessageCircle, Send } from "lucide-react";
 import { contatoParcial } from "@/components/CamposLead";
 import { ASSUNTOS, ehEmail, LIMITE_MENSAGEM, type Assunto } from "@/lib/feedback";
@@ -26,7 +26,7 @@ export function FormContato({
   /** Na janela do botão lateral: campos lado a lado e mensagem mais baixa, para caber sem rolar. */
   compacto?: boolean;
 }) {
-  const pagina = usePathname();
+  const pagina = useCaminhoAtual();
   const ids = { nome: useId(), email: useId(), tel: useId(), msg: useId() };
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");

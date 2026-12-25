@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import { X } from "lucide-react";
 import { MANUAIS } from "@/lib/manuais";
 import { acharCampos } from "@/lib/manuais/achar";
@@ -31,7 +31,7 @@ function dentroDeRolagemLateral(el: Element) {
 }
 
 export function DicasCampos({ modo }: { modo: "ferramenta" | "fincash" }) {
-  const rota = usePathname();
+  const rota = useCaminhoAtual();
   const chave = modo === "ferramenta" ? rota.split("/")[2] ?? "" : rota.replace(/\/$/, "");
   const manual = MANUAIS[chave];
   const [pontos, setPontos] = useState<Ponto[]>([]);

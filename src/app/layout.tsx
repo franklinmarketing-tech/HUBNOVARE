@@ -4,7 +4,9 @@ import { DM_Sans } from "next/font/google";
 import { LuzDoCursor } from "@/components/LuzDoCursor";
 import { InclinaAoCursor } from "@/components/InclinaAoCursor";
 import { FitaProgresso } from "@/components/FitaProgresso";
+import { BarraNavegando } from "@/components/BarraNavegando";
 import { BannerConsentimento } from "@/components/BannerConsentimento";
+import { SCRIPT_CONSENTIU } from "@/lib/consentimento";
 import { BotaoMensagem } from "@/components/BotaoMensagem";
 import { ClarityAnonimo } from "@/components/ClarityAnonimo";
 import { RastroDeUso } from "@/components/RastroDeUso";
@@ -84,10 +86,12 @@ export const metadata: Metadata = {
     statusBarStyle: "default",
   },
   title: {
-    // "Novare Workspace" é o nome do produto no briefing e no manifest —
-    // o site inteiro fala uma marca só.
-    default: "Novare Workspace · Consultoria de Investimentos e Ferramentas Financeiras",
-    template: "%s · Novare Workspace",
+    // 25/12/2026: o sufixo virou "· Novare". Com "· Novare Workspace", 914
+    // das 1.102 páginas passavam do tamanho que o Google mostra e saíam
+    // cortadas no resultado; e a prévia do link já dizia "· Novare". O nome
+    // "Novare Workspace" continua no manifest e no `alternateName` da marca.
+    default: "Novare · Consultoria de Investimentos e Ferramentas Financeiras",
+    template: "%s · Novare",
   },
   description:
     "O ponto de entrada da Novare: todos os seus planos, simuladores e ferramentas em um lugar só.",
@@ -126,12 +130,20 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={dmSans.variable}>
+    /* suppressHydrationWarning só no <html>: o script do <head> põe `data-consentiu`
+       nele antes de o React chegar (é de propósito — ver BannerConsentimento). */
+    <html lang="pt-BR" className={dmSans.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_CONSENTIU }} />
+      </head>
       <body>
         {children}
         <LuzDoCursor />
         <InclinaAoCursor />
         <FitaProgresso />
+        {/* Retorno do clique enquanto a página nova chega (no lugar do
+            antigo app/loading.tsx — ver a nota no componente). */}
+        <BarraNavegando />
         <BannerConsentimento />
         {/* "Fale com a gente" na lateral, em toda página pública (21/10/2026). */}
         <BotaoMensagem />

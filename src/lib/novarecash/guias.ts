@@ -49,7 +49,9 @@ export function fraseDasConexoes(): string {
       : `O banco (libera em ${libera("banco")}) e o WhatsApp (libera em ${libera("whatsapp")}) vão lançar sozinhos.`;
   }
   return b
-    ? `O banco já lança sozinho; o WhatsApp libera em ${libera("whatsapp")}.`
+    ? `O banco ${RECURSOS.find((r) => r.chave === "telegram")?.noAr ? "e o Telegram já lançam" : "já lança"} sozinho${
+        RECURSOS.find((r) => r.chave === "telegram")?.noAr ? "s" : ""
+      }; o WhatsApp ${recurso("whatsapp")?.liberaEm ? `libera em ${libera("whatsapp")}` : "está em preparação"}.`
     : `O WhatsApp já lança sozinho; o banco libera em ${libera("banco")}.`;
 }
 
@@ -414,7 +416,7 @@ export const GUIAS: Record<string, Guia> = {
         titulo: "Assistente no WhatsApp",
         explica: noAr("whatsapp")
           ? "Ligue o seu número e lance gastos por mensagem."
-          : `Libera em ${libera("whatsapp")}. Até lá, use o botão Lançar gasto: são dois toques.`,
+          : `${recurso("whatsapp")?.liberaEm ? `Libera em ${libera("whatsapp")}` : "Em preparação"}. Até lá, lance pelo Telegram, aqui embaixo, ou pelo botão Lançar gasto.`,
       },
       {
         alvo: "whatsapp-ligar",

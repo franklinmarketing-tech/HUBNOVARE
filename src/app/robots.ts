@@ -6,7 +6,11 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: "/",
+      // /api/og É EXCEÇÃO (25/12/2026): são as imagens da prévia do link.
+      // X (Twitter) e LinkedIn obedecem o robots.txt — com /api fechado, a
+      // prévia saía sem imagem lá. A regra mais longa vence, então
+      // "Allow: /api/og" ganha de "Disallow: /api" só nesse caminho.
+      allow: ["/", "/api/og"],
       // Área logada, administração e dados de gente não entram em busca.
       // /finplan/testar cria conta e entra sozinho, sem passar pela
       // assinatura — é só para teste interno, não pode ser indexado nem

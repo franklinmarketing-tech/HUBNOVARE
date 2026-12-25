@@ -28,8 +28,8 @@ import { GradeLuz } from "./GradeLuz";
  * data em destaque e a ilustração apagada, para não parecer disponível.
  * Ligou o recurso em `config.ts`? Ele sai do "Vem aí" e ganha bloco próprio.
  *
- * ⚠️ O desenho da grade foi pensado para 8 no ar + "Vem aí" (sem buraco em 1, 2
- * e 4 colunas). Se o número mudar, a grade continua fechando (`grid-flow-dense`),
+ * ⚠️ O desenho da grade foi pensado para 10 no ar + "Vem aí" em fileira inteira
+ * (25/12/2026; sem buraco em 1, 2 e 4 colunas). Se o número mudar, a grade continua fechando (`grid-flow-dense`),
  * mas vale olhar `LAYOUT` de novo.
  *
  * As ilustrações são `aria-hidden`: quem usa leitor de tela ouve o título, a
@@ -46,6 +46,7 @@ const CURTO: Record<Recurso["chave"], { titulo: string; texto: string }> = {
   extrato: { titulo: "Extrato e orçamento", texto: "Cada gasto na categoria certa, com aviso antes de estourar." },
   compartilhada: { titulo: "Para o casal ou a família", texto: "Os dois veem e lançam, com uma assinatura só." },
   consultor: { titulo: "Um consultor de verdade", texto: "Gente da Novare no WhatsApp, sem vender produto." },
+  telegram: { titulo: "Lançou no Telegram, está no app", texto: "Uma mensagem, um áudio ou a foto da nota para o robô. Ele ainda lembra das contas." },
   whatsapp: { titulo: "Lançou no WhatsApp, está no app", texto: "Uma mensagem, um áudio ou a foto da nota." },
   banco: { titulo: "Conectado ao seu banco", texto: "Open Finance oficial: saldo e extrato entram sozinhos." },
 };
@@ -62,7 +63,7 @@ const LAYOUT: Partial<Record<Recurso["chave"], string>> = {
 const DEITADO: Partial<Record<Recurso["chave"], boolean>> = { alertas: true };
 
 /** A ordem do bento (a de `RECURSOS` é a da lista, não a da composição). */
-const ORDEM: Recurso["chave"][] = ["ia", "alertas", "cartoes", "contas", "metas", "extrato", "compartilhada", "consultor", "whatsapp", "banco"];
+const ORDEM: Recurso["chave"][] = ["ia", "alertas", "cartoes", "contas", "metas", "extrato", "telegram", "compartilhada", "consultor", "whatsapp", "banco"];
 
 export function Recursos() {
   const ordenados = [...RECURSOS].sort((a, b) => ORDEM.indexOf(a.chave) - ORDEM.indexOf(b.chave));
@@ -100,6 +101,7 @@ const ILUSTRACAO: Partial<Record<Recurso["chave"], () => React.ReactElement>> = 
   extrato: IlustraExtrato,
   compartilhada: IlustraCompartilhada,
   consultor: IlustraConsultor,
+  telegram: IlustraTelegram,
   whatsapp: IlustraWhatsApp,
   banco: IlustraBanco,
 };
@@ -137,7 +139,9 @@ function Bloco({ recurso: r }: { recurso: Recurso }) {
 /** "Vem aí": os recursos com data, juntos, frios e com a data em destaque. */
 function BlocoVemAi({ pendentes }: { pendentes: Recurso[] }) {
   return (
-    <li data-luz className="ncv-bloco ncv-bloco-vem flex w-[86%] shrink-0 snap-center flex-col gap-5 rounded-[1.75rem] p-5 text-white sm:col-span-2 sm:w-auto sm:p-6">
+    /* lg:col-span-4 (25/12/2026): com o Telegram, os 10 blocos no ar somam 16 casas da grade de
+       4 colunas — a última fileira é inteira do "Vem aí" (com 2 colunas sobrava um buraco). */
+    <li data-luz className="ncv-bloco ncv-bloco-vem flex w-[86%] shrink-0 snap-center flex-col gap-5 rounded-[1.75rem] p-5 text-white sm:col-span-2 sm:w-auto sm:p-6 lg:col-span-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-display text-lg font-semibold">Vem aí</h3>
         <p className="text-xs text-white/70">{pendentes.length > 1 ? "Quando ligarem, entram" : "Quando ligar, entra"} na mesma assinatura.</p>
@@ -147,7 +151,7 @@ function BlocoVemAi({ pendentes }: { pendentes: Recurso[] }) {
           const Ilustra = ILUSTRACAO[r.chave];
           const { titulo, texto } = CURTO[r.chave];
           return (
-            <div key={r.chave} className="flex flex-col gap-3">
+            <div key={r.chave} className={`flex flex-col gap-3 ${pendentes.length === 1 ? "lg:grid lg:grid-cols-2 lg:items-center lg:gap-8" : ""}`}>
               {Ilustra && (
                 <div aria-hidden className="opacity-60 saturate-50">
                   <Ilustra />
@@ -438,6 +442,23 @@ function IlustraWhatsApp() {
       <p className="flex w-fit items-center gap-1 rounded-xl rounded-bl-sm bg-white/[0.08] px-2.5 py-1.5 text-[11.5px] text-white/90">
         <Check className="h-3 w-3 text-emerald-300" />
         Anotado: Mercado, R$ 45,00
+      </p>
+    </div>
+  );
+}
+
+/** O mesmo lançamento, na conversa com o robô do Telegram (azul do Telegram, dados de exemplo). */
+function IlustraTelegram() {
+  return (
+    <div className={`space-y-1.5 p-3 ${PAINEL}`}>
+      <p className="flex items-center gap-1 text-[10.5px] font-semibold text-white/70">
+        <SendHorizontal className="h-3.5 w-3.5 text-sky-300" />
+        Telegram · @NovareCashBot
+      </p>
+      <p className="ml-auto w-fit rounded-xl rounded-br-sm bg-sky-400/25 px-2.5 py-1.5 text-[11.5px]">uber 23,90</p>
+      <p className="flex w-fit items-center gap-1 rounded-xl rounded-bl-sm bg-white/[0.08] px-2.5 py-1.5 text-[11.5px] text-white/90">
+        <Check className="h-3 w-3 text-sky-300" />
+        Anotado: Transporte, R$ 23,90
       </p>
     </div>
   );

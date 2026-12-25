@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import { MessageSquareText, X } from "lucide-react";
 import { FormContato } from "@/components/FormContato";
 import { BotaoMensagemBalao } from "@/components/BotaoMensagemBalao";
@@ -26,7 +26,7 @@ const SEM_BOTAO = ["/admin", "/fincash/app", "/login", "/auth", "/nova-senha", "
  * dentro e o foco volta para quem abriu.
  */
 export function BotaoMensagem() {
-  const caminho = usePathname();
+  const caminho = useCaminhoAtual();
   const [aberta, setAberta] = useState(false);
   const [montado, setMontado] = useState(false);
   const painel = useRef<HTMLDivElement>(null);

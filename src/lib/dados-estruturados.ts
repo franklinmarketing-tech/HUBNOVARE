@@ -182,3 +182,43 @@ export function jsonLdMarca() {
     },
   ];
 }
+
+/* ==========================================================================
+   FERRAMENTAS E ATIVOS (25/12/2026)
+   Antes só o News e a home tinham JSON-LD (98 de 1.102 páginas). Agora cada
+   calculadora diz ao Google que é uma ferramenta GRATUITA no navegador, com
+   a trilha "Início › Aplicativos › …"; e cada ativo leva a trilha
+   "Início › Investimentos › Ações › PETR4". Tudo sai dos metadados que a
+   página já declara — nada escrito à mão aqui.
+   ========================================================================== */
+
+/** Lê o título e a descrição do `metadata` de uma ferramenta (`ferramentas/<x>/layout.tsx`). */
+export function jsonLdFerramenta(meta: {
+  title?: unknown;
+  description?: string | null;
+  alternates?: { canonical?: unknown } | null;
+}) {
+  const nome = typeof meta.title === "string" ? meta.title : "";
+  const caminho = typeof meta.alternates?.canonical === "string" ? meta.alternates.canonical : "";
+  if (!nome || !caminho) return [];
+  return [
+    {
+      "@context": CONTEXTO,
+      "@type": "WebApplication",
+      name: nome,
+      description: meta.description ?? undefined,
+      url: urlAbsoluta(caminho),
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "Qualquer navegador",
+      inLanguage: "pt-BR",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
+      publisher: { "@type": "Organization", name: "Novare", url: urlAbsoluta("/") },
+    },
+    jsonLdTrilha([
+      { nome: "Início", caminho: "/" },
+      { nome: "Aplicativos", caminho: "/aplicativos" },
+      { nome, caminho },
+    ]),
+  ];
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import { ArrowRight, Check, FileText, Lock, MessageCircle, Loader2, AlertCircle } from "lucide-react";
 import { LiberarPdf } from "@/components/LiberarPdf";
 import { falarNoWhatsApp } from "@/lib/contato";
@@ -55,7 +55,7 @@ export function CapturaLead({
   subtitulo ??= comRelatorio
     ? "Deixe o seu contato para liberar o PDF com o resultado e a análise completa. É grátis."
     : "Um especialista da Novare revisa o seu caso e envia o próximo passo — grátis, sem compromisso.";
-  const pathname = usePathname();
+  const pathname = useCaminhoAtual();
   const [dados, setDados] = useState<DadosLead>({ nome: "", telefone: "", email: "" });
   const [enviado, setEnviado] = useState(false);
   const [enviando, setEnviando] = useState(false);

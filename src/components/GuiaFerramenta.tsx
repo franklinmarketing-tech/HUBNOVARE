@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import { CircleHelp, X } from "lucide-react";
 
 import { GUIAS_FERRAMENTAS } from "@/lib/guias-ferramentas";
@@ -19,7 +19,7 @@ import { GUIAS_FERRAMENTAS } from "@/lib/guias-ferramentas";
  * Não é modal: a pessoa pode começar a preencher com o cartão aberto.
  */
 export function GuiaFerramenta() {
-  const pathname = usePathname();
+  const pathname = useCaminhoAtual();
   const slug = pathname.split("/")[2] ?? "";
   const passos = GUIAS_FERRAMENTAS[slug];
   const chave = `novare:guia-visto:${slug}`;

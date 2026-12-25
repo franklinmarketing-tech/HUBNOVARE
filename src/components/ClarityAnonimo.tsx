@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 
 /**
  * MAPA DE CLIQUES E GRAVAÇÃO ANÔNIMA — Microsoft Clarity, grátis (25/10/2026).
@@ -21,7 +21,7 @@ const ID = process.env.NEXT_PUBLIC_CLARITY_ID;
 const NUNCA = ["/admin", "/login", "/auth", "/nova-senha", "/reset-password"];
 
 export function ClarityAnonimo() {
-  const caminho = usePathname();
+  const caminho = useCaminhoAtual();
   useEffect(() => {
     if (!ID || NUNCA.some((p) => caminho.startsWith(p))) return;
     if ((window as unknown as { clarity?: unknown }).clarity) return;

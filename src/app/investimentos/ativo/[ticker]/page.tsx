@@ -17,6 +17,8 @@ import {
   type Classe,
 } from "@/lib/investimentos";
 import { compartilhar } from "@/lib/compartilhar";
+import { DadosEstruturados } from "@/components/DadosEstruturados";
+import { jsonLdTrilha } from "@/lib/dados-estruturados";
 
 type Props = { params: Promise<{ ticker: string }> };
 
@@ -55,8 +57,9 @@ const FERRAMENTA: Record<Classe, { href: string; rotulo: string }> = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { ticker } = await params;
   const l = await acharLinha(ticker);
-  // notFound AQUI (e não só na página): com o `loading.tsx` da raiz a página já sai em
-  // streaming com status 200; os metadados rodam antes, então o 404 chega de verdade.
+  // notFound AQUI e na página. O 404 de verdade só chega desde 25/12/2026, quando o
+  // `app/loading.tsx` da raiz saiu: com ele a resposta começava (status 200) antes de a
+  // página descobrir que o código não existe. Não volte a pôr um loading.tsx na raiz.
   if (!l) notFound();
   const tipo = l.classe === "fiis" ? "dividendos e rendimentos" : "dividendos";
   const descricao = `Cotação de ${l.ticker} (${l.nome}) atualizada: variação do dia e de 12 meses, comparação com ${l.classe === "stocks" ? "o S&P 500" : "Ibovespa e CDI"}, mínima e máxima de 52 semanas e ${tipo} pagos no último ano.`;
@@ -96,6 +99,15 @@ export default async function Page({ params }: Props) {
     <CascaInvestimentos chapeu={chapeu} titulo={a.ticker} destaque={a.nome}
       texto={a.data ? `Último pregão: ${a.data}. Atualizado automaticamente.` : "Atualizado automaticamente."}
       atual={lista} acao={<BotaoFavorito ticker={a.ticker} grande />}>
+      {/* A trilha no resultado do Google: Início › Investimentos › Ações › PETR4 (25/12/2026). */}
+      <DadosEstruturados
+        dados={jsonLdTrilha([
+          { nome: "Início", caminho: "/" },
+          { nome: "Investimentos", caminho: "/investimentos" },
+          { nome: c.curto, caminho: lista },
+          { nome: a.ticker, caminho: `/investimentos/ativo/${a.ticker}` },
+        ])}
+      />
       <div className="mt-6 flex items-center justify-between gap-3">
         <Link href={lista} className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-strong">
           <ArrowLeft className="h-4 w-4" /> {c.titulo}

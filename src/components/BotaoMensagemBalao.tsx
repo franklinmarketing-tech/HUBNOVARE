@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import { MessageCircle, Sparkles, X } from "lucide-react";
 import { falarNoWhatsApp } from "@/lib/contato";
 import { medir } from "@/lib/medir";
@@ -56,7 +56,7 @@ const MUDO_EM = [
 const ZAP = falarNoWhatsApp("Olá! Vim pelo site da Novare e queria falar com alguém da equipe.");
 
 export function BotaoMensagemBalao() {
-  const caminho = usePathname() ?? "";
+  const caminho = useCaminhoAtual() ?? "";
   const mudo = MUDO_EM.some((r) => caminho === r || caminho.startsWith(`${r}/`));
   const [aberto, setAberto] = useState(false);
 

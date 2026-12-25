@@ -1,4 +1,4 @@
-import { ArrowRight, Bell, CalendarClock, Check, ChevronDown, Clock, CreditCard, HandCoins, MessageCircle, RotateCcw, ShieldCheck, Sparkles, Target } from "lucide-react";
+import { ArrowRight, Bell, CalendarClock, Check, ChevronDown, Clock, CreditCard, HandCoins, MessageCircle, RotateCcw, SendHorizontal, ShieldCheck, Sparkles, Target } from "lucide-react";
 import { MarcaNovareCash } from "@/components/novarecash/MarcaNovareCash";
 import { GARANTIA_DIAS, NOVARECASH_NOME, RECURSOS } from "@/lib/novarecash/config";
 import { brl, dataBlack, seloCurto } from "@/lib/novarecash/oferta";
@@ -30,8 +30,10 @@ import { VideoFundo } from "./VideoFundo";
  */
 
 const ZAP = RECURSOS.find((r) => r.chave === "whatsapp");
-/** "Libera em dez/2026" enquanto o WhatsApp não estiver no ar; `null` quando estiver. */
-const SELO_ZAP = ZAP ? seloCurto(ZAP) : null;
+/** 25/12/2026: com o Telegram no ar, o cartão da conversa é DELE (funciona hoje, sem selo). */
+const TELEGRAM_NO_AR = Boolean(RECURSOS.find((r) => r.chave === "telegram")?.noAr);
+/** O selo do WhatsApp ("Em preparação"/"Libera em …") só quando o cartão é dele; `null` quando funciona. */
+const SELO_ZAP = !TELEGRAM_NO_AR && ZAP ? seloCurto(ZAP) : null;
 
 type Props = {
   /** O preço cheio do MENOR plano, para riscar (só com a Black aberta). */
@@ -229,9 +231,11 @@ function Palco() {
   const descricao = [
     "Ilustração com dados de exemplo: a tela Início do NovareCash num celular, com a sobra do mês e o orçamento por categoria, alternando com uma conversa em que um agente de IA responde perguntas sobre gastos, assinaturas e metas.",
     "Em volta, avisos do app: uma assinatura que ficou mais cara, a fatura do cartão que fecha em 3 dias, uma meta de viagem em 63% e o Agente de Contas dizendo o que vence na semana.",
-    SELO_ZAP
-      ? `Também aparece um gasto lançado pelo WhatsApp, recurso que ainda não funciona: ${SELO_ZAP.toLowerCase()}${ZAP?.liberaEm ? ` (${ZAP.liberaEm})` : ""}.`
-      : "Também aparece um gasto lançado pelo WhatsApp.",
+    TELEGRAM_NO_AR
+      ? "Também aparece um gasto lançado pelo Telegram."
+      : SELO_ZAP
+        ? `Também aparece um gasto lançado pelo WhatsApp, recurso que ainda não funciona: ${SELO_ZAP.toLowerCase()}${ZAP?.liberaEm ? ` (${ZAP.liberaEm})` : ""}.`
+        : "Também aparece um gasto lançado pelo WhatsApp.",
   ].join(" ");
 
   return (
@@ -263,12 +267,16 @@ function Palco() {
         </div>
       </div>
 
-      {/* WhatsApp: em cima, à esquerda. Com o selo da data enquanto não estiver no ar. */}
+      {/* A conversa (Telegram, que já funciona; ou WhatsApp com o selo da data): em cima, à esquerda. */}
       <Flutuante className="left-0 top-0 z-20 w-[176px] sm:left-[-2%] sm:w-[200px]" entrada={650} periodo={9} fase={0}>
         <p className="flex items-center justify-between gap-2 text-[10px] font-semibold text-white/75">
           <span className="flex items-center gap-1">
-            <MessageCircle className="h-3.5 w-3.5 text-emerald-300" />
-            <span className={SELO_ZAP ? "hidden sm:inline" : ""}>WhatsApp</span>
+            {TELEGRAM_NO_AR ? (
+              <SendHorizontal className="h-3.5 w-3.5 text-sky-300" />
+            ) : (
+              <MessageCircle className="h-3.5 w-3.5 text-emerald-300" />
+            )}
+            <span className={SELO_ZAP ? "hidden sm:inline" : ""}>{TELEGRAM_NO_AR ? "Telegram" : "WhatsApp"}</span>
           </span>
           {SELO_ZAP && (
             <span className="whitespace-nowrap rounded-full bg-ciano-claro/15 px-1.5 py-px text-[9.5px] font-bold text-ciano-claro ring-1 ring-ciano-claro/40">
@@ -276,11 +284,11 @@ function Palco() {
             </span>
           )}
         </p>
-        <p className="ml-auto mt-2 w-fit rounded-xl rounded-br-sm bg-emerald-400/20 px-2.5 py-1.5 text-[11.5px] text-white">
+        <p className={`ml-auto mt-2 w-fit rounded-xl rounded-br-sm px-2.5 py-1.5 text-[11.5px] text-white ${TELEGRAM_NO_AR ? "bg-sky-400/25" : "bg-emerald-400/20"}`}>
           gastei 45 no mercado
         </p>
         <p className="mt-1.5 flex w-fit items-center gap-1 rounded-xl rounded-bl-sm bg-white/[0.08] px-2.5 py-1.5 text-[11px] text-white/90">
-          <Check className="h-3 w-3 shrink-0 text-emerald-300" />
+          <Check className={`h-3 w-3 shrink-0 ${TELEGRAM_NO_AR ? "text-sky-300" : "text-emerald-300"}`} />
           Mercado, R$ 45,00
         </p>
       </Flutuante>

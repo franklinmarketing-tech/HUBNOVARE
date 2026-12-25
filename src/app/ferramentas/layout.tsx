@@ -11,7 +11,7 @@ import { RodapeNovare } from "@/components/RodapeNovare";
 import { VoltarAoWorkspace } from "@/components/VoltarAoWorkspace";
 
 export const metadata: Metadata = {
-  title: { default: "Ferramentas", template: "%s · Novare Workspace" },
+  title: { default: "Ferramentas", template: "%s · Novare" },
   description:
     "As ferramentas financeiras gratuitas do Novare Workspace: organização, investimentos, crédito e patrimônio.",
 };

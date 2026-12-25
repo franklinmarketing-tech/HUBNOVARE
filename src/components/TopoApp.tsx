@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useCaminhoAtual } from "@/lib/caminho";
 import Image from "next/image";
 import { Search, Mail, ArrowRight, Sparkles } from "lucide-react";
 import { MenuVideos } from "@/components/MenuVideos";
@@ -255,7 +255,7 @@ const CONTEUDO = {
  * pediu menos movimento).
  */
 function BotaoNovareCash() {
-  const caminho = usePathname() ?? "";
+  const caminho = useCaminhoAtual() ?? "";
   const ativo = caminho === "/novarecash" || caminho.startsWith("/novarecash/");
   return (
     <Link
