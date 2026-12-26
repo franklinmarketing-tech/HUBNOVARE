@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, ArrowUpRight, Gem, Inbox, LifeBuoy, Magnet, Megaphone, MessageSquareText, MousePointerClick, Users } from "lucide-react";
+import { Activity, ArrowUpRight, Gem, Inbox, LifeBuoy, Link2, Magnet, Megaphone, MessageSquareText, MousePointerClick, Users } from "lucide-react";
 
 /**
  * A BARRA DO PAINEL — marca, quem está logado e as abas.
@@ -41,6 +41,8 @@ const ABAS = [
   { href: "/admin/clarity", rotulo: "Cliques", Icone: MousePointerClick },
   { href: "/admin/novarecash", rotulo: "NovareCash", Icone: Gem },
   { href: "/admin/avisos", rotulo: "Avisos", Icone: Megaphone },
+  // O PDF de links e acessos dentro do painel (26/12/2026). Só admin: tem os e-mails de login.
+  { href: "/admin/links", rotulo: "Links", Icone: Link2, soAdmin: true },
   // Só para o papel admin, e com senha extra lá dentro (21/10/2026).
   { href: "/admin/suporte", rotulo: "Suporte", Icone: LifeBuoy, soAdmin: true },
 ] as { href: string; rotulo: string; Icone: typeof Activity; exato?: boolean; contagem?: "leads" | "mensagens"; soAdmin?: boolean }[];

@@ -257,6 +257,8 @@ const nextConfig: NextConfig = {
      eles não subiriam para a Vercel sem esta linha. */
   outputFileTracingIncludes: {
     "/ebooks/baixar/*": ["./conteudo/ebooks/*.pdf"],
+    /* O PDF de links e acessos do painel (só admin) — `app/admin/links/pdf/route.ts`. */
+    "/admin/links/pdf": ["./conteudo/interno/*.pdf"],
   },
 
   /**
